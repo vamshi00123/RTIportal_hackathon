@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTI Setu — Right to Information, made usable</title>
+<meta name="description" content="A redesigned Right to Information portal. Describe your problem in plain words; the portal finds the authority, drafts the request, tracks the statutory clock and prepares your appeal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F7F5;
+  --card:#FFFFFF;
+  --ink:#0F1A17;
+  --ink-2:#46564F;
+  --ink-3:#7C8A83;
+  --seal:#125C43;
+  --seal-d:#0C4432;
+  --seal-l:#E4F0EA;
+  --breach:#B3261E;
+  --breach-l:#FBE9E7;
+  --caution:#8A5A00;
+  --caution-l:#FBF1DC;
+  --statute:#4C3A8C;
+  --statute-l:#EDEAF7;
+  --line:#DCE5E0;
+  --line-2:#EDF2EF;
+  --vk:#F2C230;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --sans:"Anek Latin",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+  --shadow:0 1px 2px rgba(15,26,23,.05),0 8px 24px -12px rgba(15,26,23,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--seal)}
+:focus-visible{outline:3px solid var(--statute);outline-offset:2px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- masthead ---------- */
+.gov{background:var(--seal-d);color:#CFE3D9;font-size:12.5px;letter-spacing:.02em}
+.gov .in{max-width:1120px;margin:0 auto;padding:7px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gov b{color:#fff;font-weight:500}
+
+.mast{background:var(--card);border-bottom:1px solid var(--line)}
+.mast .in{max-width:1120px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.logo svg{display:block;flex:none}
+.logo .wm{font-size:21px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.logo .tag{font-size:12px;color:var(--ink-3);line-height:1.2;margin-top:1px}
+.mast .spacer{flex:1}
+.langs{display:flex;gap:4px}
+.lang{background:transparent;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;color:var(--ink-2)}
+.lang[aria-pressed="true"]{background:var(--seal);border-color:var(--seal);color:#fff}
+
+/* ---------- nav ---------- */
+nav.main{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+nav.main .in{max-width:1120px;margin:0 auto;padding:0 8px;display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav.main a{
+  padding:13px 15px;font-size:15px;font-weight:500;color:var(--ink-2);text-decoration:none;
+  white-space:nowrap;border-bottom:3px solid transparent;
+}
+nav.main a:hover{color:var(--ink);background:var(--line-2)}
+nav.main a.on{color:var(--seal);border-bottom-color:var(--seal)}
+nav.main .in::-webkit-scrollbar{display:none}
+
+main{max-width:1120px;margin:0 auto;padding:30px 20px 60px}
+.narrow{max-width:760px}
+
+/* ---------- type ---------- */
+h1{font-size:38px;line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0 0 12px}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
+h3{font-size:17.5px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+@media(max-width:640px){h1{font-size:29px}h2{font-size:21px}}
+.lede{font-size:17.5px;color:var(--ink-2);margin:0 0 26px;max-width:60ch}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.sec{font-family:var(--mono);font-size:11.5px;color:var(--statute);background:var(--statute-l);padding:2px 7px;border-radius:4px;white-space:nowrap;font-weight:500}
+.muted{color:var(--ink-2)}
+.small{font-size:14px}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:16px}
+.card.pad-lg{padding:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* ---------- home hero ---------- */
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:38px 32px;margin-bottom:20px;box-shadow:var(--shadow)}
+@media(max-width:640px){.hero{padding:26px 20px}}
+.hero h1{max-width:16ch}
+.askbox{position:relative;margin-top:22px}
+.askbox textarea{
+  width:100%;min-height:112px;padding:16px 16px 16px 16px;border:1.5px solid var(--line);
+  border-radius:12px;font-size:17px;line-height:1.5;resize:vertical;background:#FCFDFC;
+}
+.askbox textarea:focus{border-color:var(--seal);background:#fff}
+.hint{font-size:13.5px;color:var(--ink-3);margin-top:8px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ex{background:var(--line-2);border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:13.5px;cursor:pointer;color:var(--ink-2);text-align:left}
+.ex:hover{border-color:var(--seal);color:var(--seal)}
+
+.absent{
+  margin-top:26px;padding-top:20px;border-top:1px solid var(--line-2);
+  font-size:14.5px;color:var(--ink-2);max-width:64ch;
+}
+.absent b{color:var(--ink);font-weight:600}
+
+/* ---------- buttons ---------- */
+.btn{
+  background:var(--seal);color:#fff;border:1.5px solid var(--seal);border-radius:8px;
+  padding:13px 22px;font-size:16px;font-weight:500;cursor:pointer;display:inline-flex;
+  align-items:center;gap:8px;text-decoration:none;line-height:1.2;
+}
+.btn:hover{background:var(--seal-d);border-color:var(--seal-d)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--seal)}
+.btn.ghost:hover{background:var(--seal-l)}
+.btn.quiet{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.btn.quiet:hover{background:var(--line-2);color:var(--ink)}
+.btn.danger{background:var(--breach);border-color:var(--breach)}
+.btn.danger:hover{background:#8F1E17;border-color:#8F1E17}
+.btn.sm{padding:9px 15px;font-size:14.5px}
+.btn.block{width:100%;justify-content:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+
+/* ---------- quick tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+@media(max-width:860px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;
+  text-decoration:none;color:inherit;display:block;
+}
+.tile:hover{border-color:var(--seal);box-shadow:var(--shadow)}
+.tile .ic{color:var(--seal);margin-bottom:9px;display:block}
+.tile h3{margin-bottom:3px}
+.tile p{margin:0;font-size:13.8px;color:var(--ink-2);line-height:1.45}
+
+/* ---------- forms ---------- */
+label.f{display:block;font-size:14.5px;font-weight:500;margin-bottom:6px}
+.help{font-size:13.5px;color:var(--ink-3);margin-bottom:8px}
+select{appearance:none;background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2346564F' stroke-width='1.8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:36px}
+input[type=text],textarea,select{
+  width:100%;padding:12px 13px;border:1.5px solid var(--line);border-radius:8px;
+  background:#FCFDFC;font-size:16px;
+}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--seal);background:#fff}
+.field{margin-bottom:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+
+/* ---------- stepper ---------- */
+.steps{display:flex;gap:0;margin-bottom:26px;border-bottom:1px solid var(--line);overflow-x:auto}
+.steps .s{
+  padding:0 0 11px;margin-right:26px;font-size:13.5px;color:var(--ink-3);white-space:nowrap;
+  border-bottom:2px solid transparent;font-weight:500;
+}
+.steps .s.on{color:var(--seal);border-bottom-color:var(--seal)}
+.steps .s.done{color:var(--ink-2)}
+.steps .s .n{font-family:var(--mono);font-size:11.5px;margin-right:6px}
+
+/* ---------- notices ---------- */
+.note{display:flex;gap:12px;padding:14px 16px;border-radius:9px;margin-bottom:14px;font-size:15px;line-height:1.5;align-items:flex-start}
+.note .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;font-weight:600;flex:none;padding-top:3px}
+.n-ok{background:var(--seal-l);color:#12402F}
+.n-ok .k{color:var(--seal)}
+.n-stop{background:var(--breach-l);color:#7A1913}
+.n-stop .k{color:var(--breach)}
+.n-warn{background:var(--caution-l);color:#5E3D00}
+.n-warn .k{color:var(--caution)}
+.n-info{background:var(--statute-l);color:#332764}
+.n-info .k{color:var(--statute)}
+
+/* ---------- routing verdict ---------- */
+.verdict{border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.verdict .top{padding:20px 22px;color:#fff}
+.verdict.ok .top{background:var(--seal)}
+.verdict.state .top{background:var(--breach)}
+.verdict .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.verdict .who{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:4px;line-height:1.2}
+.verdict .parent{font-size:14px;opacity:.9;margin-top:3px}
+.verdict .bd{background:var(--card);padding:20px 22px}
+.conf{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);margin-bottom:12px}
+.bars{display:flex;gap:3px}
+.bars i{width:15px;height:6px;border-radius:2px;background:var(--line);display:block}
+.bars i.f{background:var(--seal)}
+.alts{margin-top:16px;border-top:1px solid var(--line-2);padding-top:14px}
+.alt{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14.5px;border-bottom:1px solid var(--line-2);align-items:center}
+.alt:last-child{border:0}
+.alt .tagj{font-family:var(--mono);font-size:11px;color:var(--ink-3);text-transform:uppercase}
+.altbtn{background:none;border:0;color:var(--seal);cursor:pointer;font-size:14px;text-align:left;padding:0;font-weight:500}
+.altbtn:hover{text-decoration:underline}
+
+/* ---------- record chips ---------- */
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.chips{grid-template-columns:1fr}}
+.chip{
+  border:1.5px solid var(--line);border-radius:9px;padding:13px 14px;cursor:pointer;background:#FCFDFC;
+  text-align:left;display:flex;gap:11px;align-items:flex-start;
+}
+.chip:hover{border-color:var(--seal)}
+.chip .bx{
+  width:19px;height:19px;border:1.5px solid var(--line);border-radius:5px;flex:none;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;background:#fff;
+}
+.chip[aria-pressed="true"]{border-color:var(--seal);background:var(--seal-l)}
+.chip[aria-pressed="true"] .bx{background:var(--seal);border-color:var(--seal)}
+.chip .ttl{font-size:15px;font-weight:500;line-height:1.3}
+.chip .sub{font-size:13px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+
+/* ---------- application preview ---------- */
+.appl{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;font-size:15.5px;line-height:1.65}
+.appl .hd{display:flex;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.appl ol{padding-left:20px;margin:12px 0 0}
+.appl ol li{margin-bottom:10px}
+.appl .ft{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- statutory clock rail (signature) ---------- */
+.rail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 22px 20px;margin-bottom:18px;overflow:hidden}
+.rail.br{border-color:var(--breach)}
+.railhd{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px;align-items:flex-start}
+.railhd .rn{font-family:var(--mono);font-size:13px;color:var(--ink-2)}
+.railhd .big{font-size:27px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:2px}
+.railhd .big.red{color:var(--breach)}
+.track{position:relative;padding-top:6px}
+.tline{position:absolute;left:0;right:0;top:12px;height:3px;background:var(--line);border-radius:2px}
+.tfill{position:absolute;left:0;top:12px;height:3px;background:var(--seal);border-radius:2px;transition:width .35s ease}
+.tfill.red{background:var(--breach)}
+.marks{display:flex;justify-content:space-between;position:relative}
+.mk{flex:1;text-align:center;position:relative;min-width:0}
+.mk .dot{
+  width:15px;height:15px;border-radius:50%;background:var(--card);border:3px solid var(--line);
+  margin:5px auto 9px;position:relative;z-index:2;
+}
+.mk.done .dot{background:var(--seal);border-color:var(--seal)}
+.mk.now .dot{border-color:var(--seal);background:#fff;box-shadow:0 0 0 4px var(--seal-l)}
+.mk.br .dot{background:var(--breach);border-color:var(--breach);box-shadow:0 0 0 4px var(--breach-l)}
+.mk .lb{font-size:12.5px;font-weight:500;line-height:1.25;padding:0 3px}
+.mk .dy{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:3px}
+.mk.pend .lb{color:var(--ink-3)}
+.mk.br .lb{color:var(--breach);font-weight:600}
+@media(max-width:640px){.mk .lb{font-size:11px}.mk .dy{font-size:10px}}
+
+.tt{margin-top:22px;padding-top:16px;border-top:1px solid var(--line-2)}
+.tt .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
+.tt input[type=range]{width:100%;accent-color:var(--seal)}
+.tt .now{font-family:var(--mono);font-size:13px;color:var(--ink-2);margin-top:7px}
+
+/* ---------- timeline events ---------- */
+.ev{border-left:2px solid var(--line);padding:0 0 20px 18px;position:relative;margin-left:5px}
+.ev:last-child{padding-bottom:0}
+.ev:before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--seal)}
+.ev.br:before{background:var(--breach)}
+.ev .d{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);letter-spacing:.05em}
+.ev .t{font-weight:600;margin:2px 0 4px;font-size:15.5px}
+.ev .b{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+
+/* ---------- payment states ---------- */
+.pay{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pay .st{display:flex;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line-2);font-size:15px;color:var(--ink-3);align-items:center}
+.pay .st:last-child{border:0}
+.pay .st .m{width:20px;flex:none;font-family:var(--mono);font-size:13px}
+.pay .st.done{color:var(--ink-2)}
+.pay .st.done .m{color:var(--seal)}
+.pay .st.cur{background:var(--seal-l);color:var(--ink);font-weight:600}
+.pay .st.cur .m{color:var(--seal)}
+.pay .st.err{background:var(--breach-l);color:#7A1913;font-weight:600}
+.pay .st.err .m{color:var(--breach)}
+
+/* ---------- results / answered ---------- */
+.res{border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px;background:var(--card)}
+.res:hover{border-color:var(--seal)}
+.res .id{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.res h3{margin:5px 0 6px}
+.res p{margin:0;font-size:14.5px;color:var(--ink-2);line-height:1.5}
+.res .by{font-size:13px;color:var(--ink-3);margin-top:9px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- reply block ---------- */
+.pio{background:#FCFDFC;border:1px solid var(--line);border-left:4px solid var(--ink-3);border-radius:8px;padding:18px 20px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.pio .h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
+
+/* ---------- help ---------- */
+.qa{border-bottom:1px solid var(--line-2);padding:16px 0}
+.qa:last-child{border:0}
+.qa h3{margin-bottom:5px}
+.qa p{margin:0;color:var(--ink-2);font-size:15px}
+.deadline-tb{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+.deadline-tb th,.deadline-tb td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+.deadline-tb th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:500}
+.deadline-tb td:first-child{white-space:nowrap}
+
+/* ---------- footer ---------- */
+footer{background:var(--seal-d);color:#B9D2C7;margin-top:50px;font-size:14px}
+footer .in{max-width:1120px;margin:0 auto;padding:30px 20px 22px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:26px}
+@media(max-width:760px){footer .cols{grid-template-columns:1fr}}
+footer h4{color:#fff;font-size:14px;font-weight:600;margin:0 0 9px;letter-spacing:.01em}
+footer a{color:#B9D2C7;text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .disc{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.6;color:#93B3A6}
+.vk{color:var(--vk);font-size:8.5px;font-family:var(--mono);letter-spacing:.22em;opacity:.95;margin-top:12px;display:block}
+</style>
+</head>
+<body>
+
+<div class="gov"><div class="in">
+  <span>Prototype — not an official Government of India website</span>
+  <span><b>Right to Information Act, 2005</b></span>
+</div></div>
+
+<header class="mast"><div class="in">
+  <a class="logo" href="#/">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="8" fill="#125C43"/>
+      <path d="M11 9h9l4 4v12a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z" fill="#fff" opacity=".16"/>
+      <path d="M11 9h9l4 4v12a1 1 0 0 1-1 1H11a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z" stroke="#fff" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+      <path d="M13.5 21h7M13.5 24h4.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M13.5 17.5H29" stroke="#F2C230" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span>
+      <span class="wm">RTI Setu</span>
+      <span class="tag">Right to Information, made usable</span>
+    </span>
+  </a>
+  <span class="spacer"></span>
+  <div class="langs" id="langs"></div>
+</div></header>
+
+<nav class="main" aria-label="Main"><div class="in" id="nav"></div></nav>
+
+<main id="view"></main>
+
+<footer>
+  <div class="in">
+    <div class="cols">
+      <div>
+        <h4>RTI Setu</h4>
+        <p style="margin:0;max-width:44ch;line-height:1.6">A redesigned Right to Information experience. Describe your problem in plain words — the portal works out the rest.</p>
+      </div>
+      <div>
+        <h4>Use</h4>
+        <a href="#/file">File a request</a>
+        <a href="#/track">Track status</a>
+        <a href="#/appeal">First appeal</a>
+        <a href="#/mine">My requests</a>
+        <a href="#/answered">Answered requests</a>
+      </div>
+      <div>
+        <h4>Official portals</h4>
+        <a href="https://rtionline.gov.in/" target="_blank" rel="noopener">Central — rtionline.gov.in</a>
+        <a href="https://rti.telangana.gov.in/" target="_blank" rel="noopener">Telangana State</a>
+        <a href="https://rti.tshc.gov.in/" target="_blank" rel="noopener">Telangana High Court</a>
+      </div>
+    </div>
+    <div class="disc">
+      This is a design prototype built to demonstrate an idea. It does not connect to any government system, transmits nothing to any public authority, and processes no payment. The authority directory, past replies and officer responses shown here are sample data. To file a real request, use the official portals linked above.
+      <span class="vk">vk</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= SEED DATA ================= */
+/* ================= LANGUAGE ================= */
+/* Phrase-level translation. Anything not listed stays in English rather than breaking. */
+const PHRASES={
+hi:{
+"Home":"होम","File a request":"आवेदन करें","Track status":"स्थिति देखें","First appeal":"प्रथम अपील","My requests":"मेरे आवेदन","Answered requests":"उत्तरित आवेदन","Help":"सहायता",
+"Right to Information, made usable":"सूचना का अधिकार, आसान भाषा में",
+"Prototype — not an official Government of India website":"प्रारूप — यह भारत सरकार की आधिकारिक वेबसाइट नहीं है",
+"Right to Information Act, 2005":"सूचना का अधिकार अधिनियम, 2005",
+"What do you need to know?":"आप क्या जानना चाहते हैं?",
+"Describe it the way you would say it out loud. This portal works out which office holds the record, whether it is a Central or State matter, and how the request has to be worded.":"जैसे आप बोलकर बताते हैं, वैसे ही लिखिए। यह पोर्टल स्वयं तय करेगा कि रिकॉर्ड किस कार्यालय के पास है, मामला केंद्र का है या राज्य का, और आवेदन किन शब्दों में लिखा जाए।",
+"Which government does this concern?":"यह किस सरकार से संबंधित है?",
+"Choose the State where this is happening. If it is a national department like Railways or Passports, choose Central Government.":"वह राज्य चुनिए जहाँ यह हो रहा है। यदि यह रेलवे या पासपोर्ट जैसा राष्ट्रीय विभाग है, तो केंद्र सरकार चुनिए।",
+"Select a State or Union Territory":"राज्य या केंद्र शासित प्रदेश चुनिए",
+"Central Government (Railways, Passport, PF, Income Tax…)":"केंद्र सरकार (रेलवे, पासपोर्ट, पीएफ, आयकर…)",
+"Find the right office":"सही कार्यालय खोजिए",
+"Or start from a common situation:":"या किसी आम स्थिति से शुरू कीजिए:",
+"Passport delayed":"पासपोर्ट में देरी","Road not repaired":"सड़क की मरम्मत नहीं","PF claim rejected":"पीएफ दावा अस्वीकृत","Land mutation pending":"भूमि दाखिल-खारिज लंबित",
+"You will not be asked to pick a Ministry.":"आपसे मंत्रालय चुनने को नहीं कहा जाएगा।",
+"Everything else you can do":"आप और क्या कर सकते हैं",
+"Search answered requests":"उत्तरित आवेदन खोजें",
+"Track a request":"आवेदन की स्थिति देखें",
+"File a first appeal":"प्रथम अपील दायर करें",
+"How this works":"यह कैसे काम करता है",
+"Continue":"आगे बढ़ें","Back":"पीछे","Search":"खोजें","Clear":"साफ़ करें","Open":"खोलें",
+"Your problem":"आपकी समस्या","Right office":"सही कार्यालय","Already answered":"पहले से उत्तरित","Your request":"आपका आवेदन","Your details":"आपका विवरण","Fee & filing":"शुल्क और आवेदन",
+"Tell us the problem":"समस्या बताइए",
+"Plain words are fine. Do not try to sound legal — that is our job.":"सरल भाषा ठीक है। कानूनी भाषा लिखने की कोशिश मत कीजिए — वह हमारा काम है।",
+"This is a Central Government matter":"यह केंद्र सरकार का मामला है",
+"This is not a Central matter":"यह केंद्र सरकार का मामला नहीं है",
+"What exactly are you asking for?":"आप वास्तव में क्या माँग रहे हैं?",
+"Pick the records to ask for":"कौन से दस्तावेज़ माँगने हैं, चुनिए",
+"Pin it down":"विवरण स्पष्ट कीजिए","What is this about?":"यह किस बारे में है?",
+"Period from":"अवधि — से","Period to":"अवधि — तक",
+"Your application":"आपका आवेदन","Full name":"पूरा नाम","Address for the reply":"उत्तर भेजने का पता","Mobile number":"मोबाइल नंबर",
+"I hold a Below Poverty Line card":"मेरे पास बीपीएल कार्ड है",
+"Continue to filing":"आवेदन करने चलें","Filing":"आवेदन",
+"Where your request is":"आपका आवेदन कहाँ है","One state at a time. Never ambiguous.":"एक समय पर एक ही स्थिति। कोई संदेह नहीं।",
+"Ready to file":"आवेदन के लिए तैयार","Payment started":"भुगतान शुरू","Payment processing — do not pay again":"भुगतान जारी है — दोबारा भुगतान न करें",
+"Fee received, registration pending":"शुल्क प्राप्त, पंजीकरण शेष","Filed — registration number issued":"आवेदन दर्ज — पंजीकरण संख्या जारी",
+"Payment failed — nothing was filed":"भुगतान असफल — कोई आवेदन दर्ज नहीं हुआ",
+"Pay ₹10 and file":"₹10 देकर आवेदन करें","File now — no fee (BPL)":"अभी आवेदन करें — कोई शुल्क नहीं (बीपीएल)",
+"Try again":"फिर कोशिश करें","Open my request":"मेरा आवेदन खोलें",
+"Registration number":"पंजीकरण संख्या","Show my request":"मेरा आवेदन दिखाएँ",
+"Try one of these":"इनमें से कोई आज़माइए",
+"Not a status label — the actual legal position, worked out from the dates.":"केवल एक स्थिति नहीं — तारीखों से निकाली गई वास्तविक कानूनी स्थिति।",
+"Move time forward to see what happens":"आगे क्या होगा, देखने के लिए समय बढ़ाइए",
+"Filed with":"किसके पास दर्ज","What has happened":"अब तक क्या हुआ",
+"They are past the deadline":"वे समय-सीमा पार कर चुके हैं",
+"Appeal filed":"अपील दायर","Clock paused":"समय-गणना रुकी हुई","They replied":"उन्होंने उत्तर दिया",
+"What you can do now":"अब आप क्या कर सकते हैं",
+"Prepare my first appeal":"मेरी प्रथम अपील तैयार करें",
+"Change the outcome":"परिणाम बदलिए","Track a different request":"कोई और आवेदन देखें",
+"Their reply":"उनका उत्तर","Grounds we found":"हमें मिले अपील के आधार","Your appeal":"आपकी अपील",
+"I have read it — file this appeal":"मैंने पढ़ लिया — यह अपील दायर करें","Back to tracking":"स्थिति पर वापस",
+"When you can appeal":"आप कब अपील कर सकते हैं","Check my appeal rights":"मेरे अपील अधिकार देखें",
+"Requests already answered":"पहले से उत्तरित आवेदन","What are you looking for?":"आप क्या खोज रहे हैं?",
+"No match":"कुछ नहीं मिला","File a request":"आवेदन करें",
+"My requests":"मेरे आवेदन",
+"Everything you have filed here, with the deadline that matters for each one.":"आपने यहाँ जो भी दर्ज किया है, हर एक की महत्वपूर्ण समय-सीमा के साथ।",
+"You have not filed anything yet":"आपने अभी तक कुछ दर्ज नहीं किया",
+"File your first request":"अपना पहला आवेदन कीजिए",
+"Clear my history":"मेरा इतिहास मिटाएँ",
+"Saved on this device only. Nothing is sent anywhere.":"केवल इसी उपकरण पर सुरक्षित। कहीं कुछ नहीं भेजा जाता।",
+"Awaiting reply":"उत्तर की प्रतीक्षा","Overdue — appeal open":"समय-सीमा समाप्त — अपील खुली","Replied":"उत्तर मिला","Fee demanded":"शुल्क माँगा गया",
+"How the Right to Information works":"सूचना का अधिकार कैसे काम करता है",
+"What you can ask for":"आप क्या माँग सकते हैं","What you cannot ask for":"आप क्या नहीं माँग सकते",
+"Fees":"शुल्क","The time limits that matter":"महत्वपूर्ण समय-सीमाएँ","Central or State?":"केंद्र या राज्य?",
+"Never give these to anyone":"ये कभी किसी को न दें",
+"Situation":"स्थिति","What you pay":"आप कितना देंगे","Nothing":"कुछ नहीं","Stage":"चरण","Time":"समय","Section":"धारा",
+"Explanations":"स्पष्टीकरण","Promises about the future":"भविष्य के वादे","Action against anybody":"किसी के विरुद्ध कार्रवाई","Opinions or advice":"राय या सलाह",
+"Certified copies":"प्रमाणित प्रतियाँ","Records that already exist":"पहले से मौजूद अभिलेख","Inspection of work or records":"कार्य या अभिलेख का निरीक्षण",
+"Use":"उपयोग","Official portals":"आधिकारिक पोर्टल","Go back":"वापस जाइए","Change what I wrote":"मैंने जो लिखा वह बदलें",
+"Not yet":"अभी नहीं","Use a different number":"कोई और संख्या डालें","Track this request":"यह आवेदन देखें",
+"They said nothing":"उन्होंने कुछ नहीं कहा","Nothing received":"कुछ प्राप्त नहीं हुआ",
+"What they said, and what is wrong with it":"उन्होंने क्या कहा, और उसमें क्या गलत है",
+"This is where people usually give up. You do not have to.":"यहीं पर लोग आमतौर पर हार मान लेते हैं। आपको नहीं मानना है।",
+"Where this has gone the other way":"जहाँ फैसला उल्टा गया है",
+"Read it. Change anything you disagree with. Nothing is sent until you say so.":"इसे पढ़िए। जो ठीक न लगे बदल दीजिए। आपकी अनुमति के बिना कुछ नहीं भेजा जाएगा।",
+"What happens after this":"इसके बाद क्या होगा","We could not place this yet":"हम इसे अभी पहचान नहीं पाए",
+"If that is not right":"यदि यह सही नहीं है","How we are sure":"हम कितने आश्वस्त हैं",
+"low":"कम","fairly sure":"काफी हद तक","confident":"पूरी तरह",
+"Matched on":"आधार","Edit draft":"मसौदा संपादित करें","Copy draft":"मसौदा कॉपी करें","Copied":"कॉपी हो गया",
+"Remove it for me":"इसे हटा दीजिए","It is not sensitive — continue":"यह संवेदनशील नहीं है — आगे बढ़ें",
+"File it for real":"वास्तव में आवेदन करें","Copy my application":"मेरा आवेदन कॉपी करें","Stop editing":"संपादन बंद करें",
+"Save changes":"बदलाव सहेजें","Undo my edits":"मेरे बदलाव हटाएँ","What you wrote reads as a complaint":"आपने जो लिखा वह शिकायत जैसा है"
+},
+te:{
+"Home":"హోమ్","File a request":"దరఖాస్తు చేయండి","Track status":"స్థితి చూడండి","First appeal":"మొదటి అప్పీలు","My requests":"నా దరఖాస్తులు","Answered requests":"జవాబిచ్చిన దరఖాస్తులు","Help":"సహాయం",
+"Right to Information, made usable":"సమాచార హక్కు, సులభమైన భాషలో",
+"Prototype — not an official Government of India website":"నమూనా — ఇది భారత ప్రభుత్వ అధికారిక వెబ్‌సైట్ కాదు",
+"Right to Information Act, 2005":"సమాచార హక్కు చట్టం, 2005",
+"What do you need to know?":"మీరు ఏమి తెలుసుకోవాలనుకుంటున్నారు?",
+"Describe it the way you would say it out loud. This portal works out which office holds the record, whether it is a Central or State matter, and how the request has to be worded.":"మాట్లాడేలాగే రాయండి. ఏ కార్యాలయం వద్ద రికార్డు ఉంది, ఇది కేంద్రానిదా రాష్ట్రానిదా, దరఖాస్తు ఎలా రాయాలి — ఇవన్నీ ఈ పోర్టల్ చూసుకుంటుంది.",
+"Which government does this concern?":"ఇది ఏ ప్రభుత్వానికి సంబంధించినది?",
+"Choose the State where this is happening. If it is a national department like Railways or Passports, choose Central Government.":"ఇది జరుగుతున్న రాష్ట్రాన్ని ఎంచుకోండి. రైల్వే లేదా పాస్‌పోర్ట్ వంటి జాతీయ శాఖ అయితే కేంద్ర ప్రభుత్వం ఎంచుకోండి.",
+"Select a State or Union Territory":"రాష్ట్రం లేదా కేంద్రపాలిత ప్రాంతం ఎంచుకోండి",
+"Central Government (Railways, Passport, PF, Income Tax…)":"కేంద్ర ప్రభుత్వం (రైల్వే, పాస్‌పోర్ట్, పీఎఫ్, ఆదాయ పన్ను…)",
+"Find the right office":"సరైన కార్యాలయాన్ని కనుగొనండి",
+"Or start from a common situation:":"లేదా సాధారణ సమస్యతో మొదలుపెట్టండి:",
+"Passport delayed":"పాస్‌పోర్ట్ ఆలస్యం","Road not repaired":"రోడ్డు మరమ్మతు కాలేదు","PF claim rejected":"పీఎఫ్ క్లెయిమ్ తిరస్కరణ","Land mutation pending":"భూమి మ్యుటేషన్ పెండింగ్",
+"You will not be asked to pick a Ministry.":"మిమ్మల్ని మంత్రిత్వ శాఖ ఎంచుకోమని అడగము.",
+"Everything else you can do":"మీరు ఇంకా ఏమి చేయవచ్చు",
+"Search answered requests":"జవాబిచ్చిన దరఖాస్తులను వెతకండి",
+"Track a request":"దరఖాస్తు స్థితి చూడండి",
+"File a first appeal":"మొదటి అప్పీలు చేయండి",
+"How this works":"ఇది ఎలా పనిచేస్తుంది",
+"Continue":"కొనసాగండి","Back":"వెనుకకు","Search":"వెతకండి","Clear":"తొలగించండి","Open":"తెరవండి",
+"Your problem":"మీ సమస్య","Right office":"సరైన కార్యాలయం","Already answered":"ఇప్పటికే జవాబు","Your request":"మీ దరఖాస్తు","Your details":"మీ వివరాలు","Fee & filing":"రుసుము మరియు దాఖలు",
+"Tell us the problem":"సమస్య చెప్పండి",
+"Plain words are fine. Do not try to sound legal — that is our job.":"సాధారణ మాటలు చాలు. చట్టపరమైన భాష రాయడానికి ప్రయత్నించవద్దు — అది మా పని.",
+"This is a Central Government matter":"ఇది కేంద్ర ప్రభుత్వ విషయం",
+"This is not a Central matter":"ఇది కేంద్ర ప్రభుత్వ విషయం కాదు",
+"What exactly are you asking for?":"మీరు నిజంగా ఏమి అడుగుతున్నారు?",
+"Pick the records to ask for":"ఏ పత్రాలు అడగాలో ఎంచుకోండి",
+"Pin it down":"వివరాలు స్పష్టం చేయండి","What is this about?":"ఇది దేని గురించి?",
+"Period from":"కాలం — నుండి","Period to":"కాలం — వరకు",
+"Your application":"మీ దరఖాస్తు","Full name":"పూర్తి పేరు","Address for the reply":"జవాబు పంపే చిరునామా","Mobile number":"మొబైల్ నంబర్",
+"I hold a Below Poverty Line card":"నా వద్ద బీపీఎల్ కార్డు ఉంది",
+"Continue to filing":"దాఖలుకు వెళ్ళండి","Filing":"దాఖలు",
+"Where your request is":"మీ దరఖాస్తు ఎక్కడ ఉంది","One state at a time. Never ambiguous.":"ఒకసారి ఒకే స్థితి. ఎలాంటి సందేహం లేదు.",
+"Ready to file":"దాఖలుకు సిద్ధం","Payment started":"చెల్లింపు ప్రారంభం","Payment processing — do not pay again":"చెల్లింపు జరుగుతోంది — మళ్ళీ చెల్లించవద్దు",
+"Fee received, registration pending":"రుసుము అందింది, నమోదు పెండింగ్","Filed — registration number issued":"దాఖలైంది — నమోదు సంఖ్య జారీ",
+"Payment failed — nothing was filed":"చెల్లింపు విఫలం — ఏదీ దాఖలు కాలేదు",
+"Pay ₹10 and file":"₹10 చెల్లించి దాఖలు చేయండి","File now — no fee (BPL)":"ఇప్పుడే దాఖలు — రుసుము లేదు (బీపీఎల్)",
+"Try again":"మళ్ళీ ప్రయత్నించండి","Open my request":"నా దరఖాస్తు తెరవండి",
+"Registration number":"నమోదు సంఖ్య","Show my request":"నా దరఖాస్తు చూపండి",
+"Try one of these":"వీటిలో ఒకటి ప్రయత్నించండి",
+"Not a status label — the actual legal position, worked out from the dates.":"కేవలం ఒక స్థితి కాదు — తేదీల నుండి లెక్కించిన నిజమైన చట్టపరమైన స్థితి.",
+"Move time forward to see what happens":"ఏమి జరుగుతుందో చూడటానికి సమయాన్ని ముందుకు జరపండి",
+"Filed with":"ఎవరి వద్ద దాఖలు","What has happened":"ఇప్పటివరకు ఏమి జరిగింది",
+"They are past the deadline":"వారు గడువు దాటారు",
+"Appeal filed":"అప్పీలు దాఖలైంది","Clock paused":"సమయ లెక్క ఆగింది","They replied":"వారు జవాబిచ్చారు",
+"What you can do now":"ఇప్పుడు మీరు ఏమి చేయవచ్చు",
+"Prepare my first appeal":"నా మొదటి అప్పీలు సిద్ధం చేయండి",
+"Change the outcome":"ఫలితాన్ని మార్చండి","Track a different request":"వేరే దరఖాస్తు చూడండి",
+"Their reply":"వారి జవాబు","Grounds we found":"మాకు దొరికిన అప్పీలు కారణాలు","Your appeal":"మీ అప్పీలు",
+"I have read it — file this appeal":"నేను చదివాను — ఈ అప్పీలు దాఖలు చేయండి","Back to tracking":"స్థితికి తిరిగి",
+"When you can appeal":"మీరు ఎప్పుడు అప్పీలు చేయవచ్చు","Check my appeal rights":"నా అప్పీలు హక్కులు చూడండి",
+"Requests already answered":"ఇప్పటికే జవాబిచ్చిన దరఖాస్తులు","What are you looking for?":"మీరు దేని కోసం చూస్తున్నారు?",
+"No match":"ఏదీ దొరకలేదు","File a request":"దరఖాస్తు చేయండి",
+"My requests":"నా దరఖాస్తులు",
+"Everything you have filed here, with the deadline that matters for each one.":"మీరు ఇక్కడ దాఖలు చేసినవన్నీ, ప్రతిదానికీ ముఖ్యమైన గడువుతో సహా.",
+"You have not filed anything yet":"మీరు ఇంకా ఏదీ దాఖలు చేయలేదు",
+"File your first request":"మీ మొదటి దరఖాస్తు చేయండి",
+"Clear my history":"నా చరిత్ర తొలగించండి",
+"Saved on this device only. Nothing is sent anywhere.":"ఈ పరికరంలో మాత్రమే భద్రపరచబడింది. ఎక్కడికీ ఏదీ పంపబడదు.",
+"Awaiting reply":"జవాబు కోసం ఎదురుచూపు","Overdue — appeal open":"గడువు దాటింది — అప్పీలు తెరిచి ఉంది","Replied":"జవాబు వచ్చింది","Fee demanded":"రుసుము అడిగారు",
+"How the Right to Information works":"సమాచార హక్కు ఎలా పనిచేస్తుంది",
+"What you can ask for":"మీరు ఏమి అడగవచ్చు","What you cannot ask for":"మీరు ఏమి అడగలేరు",
+"Fees":"రుసుములు","The time limits that matter":"ముఖ్యమైన గడువులు","Central or State?":"కేంద్రమా రాష్ట్రమా?",
+"Never give these to anyone":"వీటిని ఎవరికీ ఇవ్వవద్దు",
+"Situation":"సందర్భం","What you pay":"మీరు ఎంత చెల్లిస్తారు","Nothing":"ఏమీ లేదు","Stage":"దశ","Time":"సమయం","Section":"సెక్షన్",
+"Explanations":"వివరణలు","Promises about the future":"భవిష్యత్తు వాగ్దానాలు","Action against anybody":"ఎవరిపైనా చర్య","Opinions or advice":"అభిప్రాయం లేదా సలహా",
+"Certified copies":"ధృవీకరించిన ప్రతులు","Records that already exist":"ఇప్పటికే ఉన్న రికార్డులు","Inspection of work or records":"పని లేదా రికార్డుల తనిఖీ",
+"Use":"ఉపయోగం","Official portals":"అధికారిక పోర్టళ్ళు","Go back":"వెనుకకు వెళ్ళండి","Change what I wrote":"నేను రాసినది మార్చండి",
+"Not yet":"ఇంకా కాదు","Use a different number":"వేరే సంఖ్య వాడండి","Track this request":"ఈ దరఖాస్తు చూడండి",
+"They said nothing":"వారు ఏమీ చెప్పలేదు","Nothing received":"ఏదీ అందలేదు",
+"What they said, and what is wrong with it":"వారు ఏమి చెప్పారు, అందులో ఏమి తప్పు",
+"This is where people usually give up. You do not have to.":"సాధారణంగా ఇక్కడే జనం వదిలేస్తారు. మీరు వదలనవసరం లేదు.",
+"Where this has gone the other way":"ఇలాంటివి ఎక్కడ తిరస్కరించబడ్డాయో",
+"Read it. Change anything you disagree with. Nothing is sent until you say so.":"చదవండి. నచ్చనిది మార్చండి. మీరు చెప్పే వరకు ఏదీ పంపబడదు.",
+"What happens after this":"దీని తర్వాత ఏమి జరుగుతుంది","We could not place this yet":"మేము దీన్ని ఇంకా గుర్తించలేకపోయాము",
+"If that is not right":"అది సరైనది కాకపోతే","How we are sure":"మేము ఎంత నమ్మకంగా ఉన్నాము",
+"low":"తక్కువ","fairly sure":"కొంతవరకు","confident":"పూర్తిగా",
+"Matched on":"ఆధారం","Edit draft":"ముసాయిదా సవరించండి","Copy draft":"ముసాయిదా కాపీ చేయండి","Copied":"కాపీ అయింది",
+"Remove it for me":"దాన్ని తొలగించండి","It is not sensitive — continue":"ఇది సున్నితమైనది కాదు — కొనసాగండి",
+"File it for real":"నిజంగా దాఖలు చేయండి","Copy my application":"నా దరఖాస్తు కాపీ చేయండి","Stop editing":"సవరణ ఆపండి",
+"Save changes":"మార్పులు భద్రపరచండి","Undo my edits":"నా మార్పులు రద్దు చేయండి","What you wrote reads as a complaint":"మీరు రాసినది ఫిర్యాదులా ఉంది"
+}};
+
+const PRISTINE={};
+function snapshotStatic(){
+  ['.gov','.mast','footer'].forEach(sel=>{
+    const el=document.querySelector(sel);
+    if(el&&PRISTINE[sel]===undefined)PRISTINE[sel]=el.innerHTML;
+  });
+}
+function restoreStatic(){
+  Object.keys(PRISTINE).forEach(sel=>{
+    const el=document.querySelector(sel);
+    if(el)el.innerHTML=PRISTINE[sel];
+  });
+}
+
+function translateDOM(root){
+  if(S.lang==='en')return;
+  const map=PHRASES[S.lang]; if(!map)return;
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null);
+  const jobs=[];
+  while(walk.nextNode()){
+    const n=walk.currentNode, t=n.nodeValue.trim();
+    if(t&&map[t])jobs.push([n,n.nodeValue.replace(t,map[t])]);
+  }
+  jobs.forEach(([n,v])=>{n.nodeValue=v;});
+  root.querySelectorAll('[placeholder]').forEach(el=>{
+    const p=el.getAttribute('placeholder');
+    if(map[p])el.setAttribute('placeholder',map[p]);
+  });
+}
+
+const DICT={
+en:{
+nav_home:"Home",nav_file:"File a request",nav_track:"Track status",nav_appeal:"First appeal",nav_mine:"My requests",nav_answered:"Answered requests",nav_help:"Help",
+gov_note:"Prototype — not an official Government of India website",gov_act:"Right to Information Act, 2005",
+tagline:"Right to Information, made usable",
+h_title:"What do you need to know?",
+h_lede:"Describe it the way you would say it out loud. This portal works out which office holds the record, whether it is a Central or State matter, and how the request has to be worded.",
+h_ph:"My passport application has been pending for two months and nobody has told me anything.",
+h_where:"Which government does this concern?",
+h_wherehelp:"Choose the State where this is happening. If it is a national department like Railways or Passports, choose Central Government.",
+h_central:"Central Government (Railways, Passport, PF, Income Tax…)",
+h_pickstate:"Select a State or Union Territory",
+h_go:"Find the right office",
+h_or:"Or start from a common situation:",
+ex_passport:"Passport delayed",ex_road:"Road not repaired",ex_pf:"PF claim rejected",ex_land:"Land mutation pending",
+h_absent_b:"You will not be asked to pick a Ministry.",
+h_absent:"Knowing which arm of government holds a record is not something a citizen can be expected to know, and choosing wrong is what costs people their fee and thirty days. That decision now sits with the portal.",
+h_else:"Everything else you can do",
+t_search:"Search answered requests",t_search_d:"Someone may have already asked this. If so, the reply is public and free.",
+t_track:"Track a request",t_track_d:"See the statutory deadline, not a status label. Know exactly when you can act.",
+t_appeal:"File a first appeal",t_appeal_d:"If they refused you or stayed silent, appealing is free. We prepare it.",
+t_help:"How this works",t_help_d:"What you can ask for, what you cannot, the fees and the time limits.",
+h_free_t:"Before you pay anything, we check whether the answer already exists",
+h_free_b:"A large share of requests ask for records an office has already released to somebody else. Those replies are public documents. If yours is among them, you get it immediately, for free, and file nothing.",
+s1:"Your problem",s2:"Right office",s3:"Already answered",s4:"Your request",s5:"Your details",s6:"Fee & filing",
+f1_t:"Tell us the problem",f1_l:"Plain words are fine. Do not try to sound legal — that is our job.",
+f1_q:"What do you need to know?",
+f2_ok:"This is a Central Government matter",f2_no:"This is not a Central matter",
+f2_l:"Picking the wrong one is the most expensive mistake in RTI. A request meant for a State body, filed on the Central portal, is returned and the fee is not refunded.",
+f2_sure:"How we are sure",f2_low:"low",f2_mid:"fairly sure",f2_high:"confident",
+f2_matched:"Matched on",f2_and:"and the State you chose",
+f2_filehere:"FILE HERE",f2_stop:"STOP",f2_note:"NOTE",f2_before:"BEFORE YOU GO",
+f2_alt:"If that is not right",f2_noalt:"No close alternative found.",
+f2_cont:"Continue",f2_cont2:"Continue anyway — prepare my application",f2_change:"Change what I wrote",
+f2_carry:"We will still write the application for you. You will paste it into the State portal, so nothing is retyped.",
+f2_none_t:"We could not place this yet",f2_none_l:"Add a little more — the office, the scheme, the service or the place involved.",
+f2_back:"Go back",
+f3_yes:"This may already be answered",f3_no:"Nothing on record yet",
+f3_lyes:"These requests were answered earlier and the replies are public. If one of them covers your question, you do not need to file anything at all.",
+f3_lno:"No earlier reply matches your question, so filing is the right next step.",
+f3_none:"None of these — continue",f_back:"Back",f_cont:"Continue",
+f4_t:"What exactly are you asking for?",
+f4_l:"An office must hand over records it already holds. It cannot be made to explain itself, promise a date, or fix anything. So we ask for the documents that contain the answer instead.",
+f4_comp:"What you wrote reads as a complaint",
+f4_comp_l:"These phrases would get the request refused. We are not using them.",
+f4_pick:"Pick the records to ask for",
+f4_pick_l:"Each one becomes a numbered point. If the office ignores a point, that point alone can be appealed.",
+f4_pin:"Pin it down",
+f4_pin_l:"Without a specific place, file number or period, an office can lawfully call the request too broad.",
+f4_about:"What is this about?",f4_ref:"File, application or reference number",f4_opt:"(if you have one)",
+f4_from:"Period from",f4_to:"Period to",f4_need:"Select at least one record to continue.",
+f4_app:"Your application",f4_to_pio:"To: The Public Information Officer,",f4_subj:"Subject: Request for information under the Right to Information Act, 2005",
+f4_req:"I request the following information in respect of",f4_pickmsg:"Choose the records above and the numbered points will appear here.",
+f4_transfer:"Where any part of the above is held by another public authority, kindly transfer that part under Section 6(3) within five days and inform me of the transfer.",
+f4_chars:"of 3000 characters",f4_over:"Over the limit",f4_noup:"No file upload needed",
+f5_t:"Your details",f5_l:"Only what the Act requires. Nothing more is asked for, and nothing more is stored.",
+f5_name:"Full name",f5_nameph:"As you would sign it",f5_addr:"Address for the reply",
+f5_addr_h:"The reply is sent here. A postal address is required even if you also give an email.",
+f5_mob:"Mobile number",f5_mob_h:"Used only to tell you when a deadline is near.",
+f5_bpl:"I hold a Below Poverty Line card",f5_bpl_s:"No fee is payable. You will be asked for the card only at the official portal.",
+f5_never:"NOT ASKED",f5_never_b:"We never ask for Aadhaar, PAN, passport number, bank details or any password. If any RTI site asks you for these to file a request, it does not need them.",
+f5_next:"Continue to filing",
+f6_t:"Filing",f6_l:"You will always be told exactly where your request stands. You will never be left guessing whether money left your account for nothing.",
+f6_where:"Where your request is",f6_one:"One state at a time. Never ambiguous.",
+p_draft:"Ready to file",p_init:"Payment started",p_proc:"Payment processing — do not pay again",p_recv:"Fee received, registration pending",p_done:"Filed — registration number issued",p_fail:"Payment failed — nothing was filed",
+f6_key:"Safety key",f6_key2:"— if you press pay twice, this makes a second charge impossible.",
+f6_wait:"WAIT",f6_wait_b:"has left your account. Do not pay again. We are matching it now and will resolve this in minutes, not in 48 hours.",
+f6_safe:"SAFE",f6_safe_b:"Fee received and matched. Your registration number is being issued. Nothing further is needed from you.",
+f6_failed:"FAILED",f6_failed_b:"The payment did not go through and no request was created, so nothing is pending. You can try again safely.",
+f6_pay:"Pay ₹10 and file",f6_paybpl:"File now — no fee (BPL)",f6_showfail:"Show me what a failed payment looks like",f6_retry:"Try again",f6_open:"Open my request",
+f6_filed:"FILED",f6_filed_b:"Note it down — you need it to track the request and to appeal.",
+f6_reg:"Registration number",
+f6_next:"NEXT",f6_next_b:"The office has 30 days. We will tell you the moment that period ends, because at that point a free appeal opens automatically whether they reply or not.",
+f6_after:"What happens after this",f6_after_b:"The Act gives them 30 days. If they stay silent, that silence is legally a refusal and you may appeal at no cost. We will track all of it for you.",
+tr_t:"Track a request",tr_l:"Enter the registration number you were given when you filed.",
+tr_reg:"Registration number",tr_go:"Show my request",tr_nf:"NOT FOUND",
+tr_nf_b:"No request found with that number. Check it, or try one of the samples below.",
+tr_try:"Try one of these",tr_try_l:"Sample requests so you can see how tracking behaves.",
+tr_yours:"Your request",tr_yours_l:"Not a status label — the actual legal position, worked out from the dates.",
+tr_move:"Move time forward to see what happens",tr_day:"Day",
+tr_filedwith:"Filed with",tr_happened:"What has happened",
+tr_breach:"They are past the deadline",tr_overdue:"days overdue. Your free appeal is open.",
+tr_apfiled:"Appeal filed",tr_apfiled_s:"The Appellate Authority has 30 days, extendable to 45 with written reasons.",
+tr_paused:"Clock paused",tr_paused_s:"A fee was demanded. The deadline is suspended until it is paid or challenged.",
+tr_replied:"They replied",tr_left:"days left",tr_due:"Reply due by",tr_nothing:"Nothing for you to do yet.",
+tr_cando:"What you can do now",
+tr_ap_free:"A first appeal is free and we will prepare it, with the grounds set out.",
+tr_ap_btn:"Prepare my first appeal",
+tr_ap_done:"Your appeal has been filed. The Authority has 30 days, extendable to 45 with written reasons. If it stays silent, a second appeal opens.",
+tr_wait:"Nothing yet. We will tell you the moment the reply period ends. If they stay silent, your free appeal opens that day.",
+tr_change:"Change the outcome",tr_change_l:"This prototype lets you see how each realistic ending is handled.",
+tr_other:"Track a different request",
+tr_inbreach:"The office is in breach.",tr_inbreach_b:"Silence past thirty days is a refusal under Section 7(2). Your appeal is open and costs nothing.",
+tr_pausednote:"A fee demand under Section 7(3) has stopped the deadline. It stays stopped until you pay or challenge it — which is exactly why it is used to stall. You can appeal the demand itself right now.",
+ev_filed:"Request filed",ev_filed_b:"Registration number issued.",
+ev_sent:"Sent to the office",ev_sent_b:"Received by the Nodal Officer, who passes it to the Public Information Officer. On the existing portal this step is invisible to you, but the 30-day clock is already running.",
+ev_fee:"Additional fee demanded",ev_ref:"Request refused",ev_part:"Part of the records supplied",ev_trans:"Transferred to another office",
+ev_deem:"Deemed refusal",ev_deem_b:"Nothing arrived. The Act now treats the silence as a refusal, and your appeal is open at no cost.",
+ev_ap:"First appeal filed",ev_ap_b:"Sent to the First Appellate Authority. No fee was payable.",
+ap_t:"File a first appeal",
+ap_l:"If the office refused you, answered partly, or said nothing at all, you can appeal. It is free, and you do not need a lawyer.",
+ap_reg:"Registration number of your original request",ap_go:"Check my appeal rights",
+ap_nf:"No request found with that number. You can only appeal against a request filed here.",
+ap_when:"When you can appeal",
+ap_w1:"They said nothing for 30 days",ap_w1b:"That is a deemed refusal under Section 7(2). You may appeal immediately.",
+ap_w2:"They refused",ap_w2b:"You may appeal from the date of the refusal — you do not have to wait 30 days.",
+ap_w3:"They answered only part of it",ap_w3b:"Silence on a point is a refusal of that point. Each unanswered point is appealable.",
+ap_w4:"They demanded a large fee",ap_w4b:"The demand itself can be appealed, straight away.",
+ap_early:"Not yet",ap_early_l1:"is on day",ap_early_l2:"The office still has",ap_early_l3:"days to reply, so there is nothing to appeal against.",
+ap_early_n:"If nothing arrives by then, your free appeal opens automatically and we will tell you.",
+ap_other:"Use a different number",ap_trackthis:"Track this request",
+ap_hd:"What they said, and what is wrong with it",ap_hd2:"They said nothing",
+ap_hd_l:"This is where people usually give up. You do not have to.",
+ap_their:"Their reply",ap_from:"From the Public Information Officer · day",ap_none:"Nothing received",
+ap_nonebody:"Thirty days passed with no acknowledgement, no transfer and no refusal.",
+ap_grounds:"Grounds we found",ap_ground:"ground of appeal.",ap_grounds2:"grounds of appeal.",
+ap_prec:"Where this has gone the other way",
+ap_prec_l:"Sample records for this prototype. A live version would search published Information Commission decisions.",
+ap_use:"Use it:",
+ap_yours:"Your appeal",ap_yours_l:"Read it. Change anything you disagree with. Nothing is sent until you say so.",
+ap_free:"FREE",ap_free_b:"A first appeal costs nothing under the Act. If any site asks you to pay for one, that is wrong.",
+ap_file:"I have read it — file this appeal",ap_back:"Back to tracking",ap_filedon:"Filed on day",
+an_t:"Requests already answered",
+an_l:"Once an office answers a request, the reply is a public document. If your question has already been asked, you can have the answer now, free, and file nothing.",
+an_q:"What are you looking for?",an_go:"Search",an_clear:"Clear",
+an_reply:"reply",an_replies:"replies",an_match:"matching",an_onrec:"on record",
+an_nom:"No match",an_nom_b:"Nothing here answers that yet, so filing is the right next step.",an_file:"File a request",
+an_by:"Answered",
+my_t:"My requests",
+my_l:"Everything you have filed here, with the deadline that matters for each one.",
+my_empty:"You have not filed anything yet",
+my_empty_b:"When you file a request, it will appear here with its deadline, so you never have to remember a registration number again.",
+my_start:"File your first request",
+my_open:"Open",my_filed:"Filed",my_office:"Office",my_state:"Status",
+my_saved:"Saved on this device only. Nothing is sent anywhere.",
+my_clear:"Clear my history",
+my_confirm:"Remove all saved requests from this device?",
+st_wait:"Awaiting reply",st_breach:"Overdue — appeal open",st_replied:"Replied",st_appeal:"Appeal filed",st_paused:"Fee demanded",
+hp_t:"How the Right to Information works",hp_l:"The parts that decide whether your request succeeds, in plain language.",
+hp_can:"What you can ask for",
+hp_c1:"Records that already exist",hp_c1b:"Files, orders, notings, bills, registers, inspection reports, contracts, correspondence, tenders, measurements and statistics an office already keeps.",
+hp_c2:"Certified copies",hp_c2b:"You can ask for attested copies of documents, not just to be told what they say.",
+hp_c3:"Inspection of work or records",hp_c3b:"You can ask to inspect a file or a public work in person.",
+hp_cant:"What you cannot ask for",
+hp_n1:"Explanations",hp_n1b:"An officer cannot be made to justify a decision. But the file notings usually contain the reasoning, and those you can ask for. That is the way around it.",
+hp_n2:"Promises about the future",hp_n2b:"\"When will it be done\" cannot be answered. Instead ask for the prescribed time limit and how many cases are pending beyond it. That tells you the same thing, with proof.",
+hp_n3:"Action against anybody",hp_n3b:"An RTI gets you documents. It cannot punish, transfer or discipline an officer.",
+hp_n4:"Opinions or advice",hp_n4b:"An office answers with records, not with views on whether something was fair.",
+hp_fees:"Fees",hp_sit:"Situation",hp_pay:"What you pay",hp_nothing:"Nothing",
+hp_f1:"Central Government request",hp_f2:"Telangana, above Mandal level",hp_f3:"Telangana, Mandal level",hp_f4:"Telangana, Village level",
+hp_f5:"Below Poverty Line card holder",hp_f6:"First appeal",hp_f6b:"Nothing, anywhere in India",hp_f7:"Photocopies",hp_f7b:"Usually ₹2 per page, charged later",
+hp_time:"The time limits that matter",hp_stage:"Stage",hp_tm:"Time",hp_sec:"Section",
+hp_t1:"Reply",hp_t1b:"30 days from filing",
+hp_t2:"Where life or liberty is involved",hp_t2b:"48 hours",
+hp_t3:"Transfer to the correct office",hp_t3b:"Within 5 days",
+hp_t4:"Silence becomes a refusal",hp_t4b:"After 30 days",
+hp_t5:"First appeal",hp_t5b:"Within 30 days of the reply, or of the date it was due",
+hp_t6:"Appellate decision",hp_t6b:"30 days, up to 45 with written reasons",
+hp_t7:"Second appeal",hp_t7b:"Within 90 days",
+hp_care:"CAREFUL",hp_care_b:"If the office demands an additional fee, the 30-day clock stops until you pay. That is lawful, and it is also the most common way a request is quietly stalled. You can appeal the demand itself.",
+hp_cs:"Central or State?",hp_cs_l:"This decides which portal you use, and getting it wrong costs you the fee.",
+hp_cen:"Central Government",hp_cen_b:"Railways, passports, income tax, provident fund, post offices, national highways, public sector banks, CBSE and central universities. Filed at rtionline.gov.in, no account needed.",
+hp_st:"State Government",hp_st_b:"Municipal bodies, police, land records, electricity, water, state roads, state schools and colleges, revenue offices. In Telangana, filed at rti.telangana.gov.in, where you must register and log in first.",
+hp_ct:"Courts",hp_ct_b:"High Courts and district courts run their own portals. For Telangana that is rti.tshc.gov.in.",
+hp_never:"Never give these to anyone",
+hp_never_b:"No RTI request needs your Aadhaar number, PAN, bank details, passport number or any password. Filing does not require identity proof. If you hold a Below Poverty Line card and are claiming the fee exemption, only then is that card shown — and nothing else.",
+ft_use:"Use",ft_off:"Official portals",ft_about:"A redesigned Right to Information experience. Describe your problem in plain words — the portal works out the rest.",
+ft_disc:"This is a design prototype built to demonstrate an idea. It does not connect to any government system, transmits nothing to any public authority, and processes no payment. The authority directory, past replies and officer responses shown here are sample data. To file a real request, use the official portals linked above."
+}
+};
+
+const AUTH=[
+{id:'mor',n:'Ministry of Railways',p:'Government of India',j:'central',link:'https://rtionline.gov.in/',
+ k:['train','railway','rail','irctc','platform','ticket','coach','tatkal','refund','station'],
+ note:'Filed to the Ministry\u2019s Nodal Officer, who forwards it to the right CPIO.'},
+{id:'morth',n:'Ministry of Road Transport & Highways / NHAI',p:'Government of India',j:'central',link:'https://rtionline.gov.in/',
+ k:['national highway','nhai','toll','expressway','highway'],
+ note:'Covers national highways only. City roads and state highways are State subjects.'},
+{id:'epfo',n:'Employees\u2019 Provident Fund Organisation',p:'Ministry of Labour & Employment',j:'central',link:'https://rtionline.gov.in/',
+ k:['pf','provident fund','epf','epfo','uan','pension','withdrawal','claim rejected','employer contribution'],
+ note:'Goes to the regional PF office that holds your UAN record.'},
+{id:'mea',n:'Ministry of External Affairs (Passport Seva)',p:'Government of India',j:'central',link:'https://rtionline.gov.in/',
+ k:['passport','police verification','psk','visa','apostille','tatkaal passport'],
+ note:'Passport offices come under External Affairs, not Home Affairs.'},
+{id:'cbse',n:'Ministry of Education / CBSE',p:'Government of India',j:'central',link:'https://rtionline.gov.in/',
+ k:['cbse','board exam','answer sheet','revaluation','kendriya vidyalaya','navodaya','ugc','aicte','neet','jee'],
+ note:'State board matters go to the State education department instead.'},
+{id:'post',n:'Department of Posts',p:'Ministry of Communications',j:'central',link:'https://rtionline.gov.in/',
+ k:['speed post','india post','postal','money order','parcel','post office','sukanya'],note:''},
+{id:'cbdt',n:'Central Board of Direct Taxes (Income Tax)',p:'Ministry of Finance',j:'central',link:'https://rtionline.gov.in/',
+ k:['income tax','itr','tax refund','assessment','tds','form 16'],
+ note:'For your own return, the e-filing grievance route is often faster than RTI.'},
+{id:'bank',n:'Public sector bank / Department of Financial Services',p:'Ministry of Finance',j:'central',link:'https://rtionline.gov.in/',
+ k:['bank loan','sbi','account frozen','education loan','mudra','jan dhan','insurance claim'],
+ note:'Private banks are not public authorities under the Act.'},
+{id:'ghmc',n:'Greater Hyderabad Municipal Corporation',p:'Government of Telangana',j:'municipal',link:'https://rti.telangana.gov.in/',
+ k:['ghmc','road','pothole','garbage','drain','nala','streetlight','property tax','building permission','ward','footpath','municipal','sanitation','corporator'],
+ note:'You must register and log in on the State portal first \u2014 the Central portal does not ask for this. Fee is \u20b910 above Mandal level, \u20b95 at Mandal level, and nil at Village level. If your office is not listed there, it has not been onboarded and you must file by post.'},
+{id:'tgspdcl',n:'TGSPDCL \u2014 Southern Power Distribution Company',p:'Government of Telangana',j:'state',link:'https://rti.telangana.gov.in/',
+ k:['electricity','power cut','transformer','current bill','spdcl','discom','meter reading'],
+ note:'Registration and login are required on the State portal before filing.'},
+{id:'tgrev',n:'Telangana Revenue Department / Dharani',p:'Government of Telangana',j:'state',link:'https://rti.telangana.gov.in/',
+ k:['land record','pattadar','dharani','survey number','mutation','tahsildar','mandal','encumbrance','assigned land','bhu bharati'],
+ note:'Land records are among the highest-volume RTI subjects in this State.'},
+{id:'tgpol',n:'Telangana Police',p:'Government of Telangana',j:'state',link:'https://rti.telangana.gov.in/',
+ k:['fir','police station','chargesheet','complaint register','challan','traffic fine','sho'],
+ note:'Police is a State subject everywhere in India.'},
+{id:'hmwssb',n:'Hyderabad Water Supply & Sewerage Board',p:'Government of Telangana',j:'state',link:'https://rti.telangana.gov.in/',
+ k:['water supply','sewerage','water bill','manhole','tanker','hmwssb','drinking water'],note:''},
+{id:'tghc',n:'High Court for the State of Telangana',p:'Judiciary',j:'court',link:'https://rti.tshc.gov.in/',
+ k:['high court','case status','judge','registry','court record','judgment copy','district court'],
+ note:'Courts run their own separate RTI portals. Neither the Central nor the State portal can reach them.'}];
+
+const LOCAL=['hyderabad','telangana','secunderabad','warangal','karimnagar','nizamabad','kukatpally','ward','colony','mandal','municipality','panchayat','village','my area','my street','near my house','locality','gram'];
+
+const GRIEVANCE=[
+{t:'why',w:'A Public Information Officer supplies records. It cannot be made to explain reasons.'},
+{t:'when will',w:'This asks about the future. Only records that already exist can be requested.'},
+{t:'take action',w:'This is a grievance. An RTI cannot order anyone to act.'},
+{t:'kindly do',w:'This asks the officer to act rather than to disclose.'},
+{t:'please solve',w:'This asks the officer to act rather than to disclose.'},
+{t:'punish',w:'An RTI cannot compel disciplinary action against anyone.'},
+{t:'negligence',w:'This is an allegation. Ask for the record that would prove it instead.'},
+{t:'harassment',w:'This is an allegation. Ask for the record that would prove it instead.'},
+{t:'should be',w:'This states an opinion. An officer cannot answer an opinion.'},
+{t:'request you to',w:'This asks the officer to act rather than to disclose.'},
+{t:'immediately',w:'Urgency does not change the statutory 30-day period.'},
+{t:'not working',w:'This describes a problem. Name the record that documents it.'},
+{t:'explain',w:'An officer hands over existing records; it need not compose explanations.'},
+{t:'is it fair',w:'This asks for an opinion, which is outside the Act.'}];
+
+const VAGUE=[
+{t:'all details',w:'Too broad. An office can refuse this for not identifying a record.'},
+{t:'complete information',w:'Too broad. Name the documents you want.'},
+{t:'any information',w:'Too broad. Name the documents you want.'},
+{t:'full details',w:'Too broad. Name the documents you want.'},
+{t:'everything',w:'Too broad. Name the documents you want.'}];
+
+const RECS=[
+{id:'status',l:'Current status of my file',s:'Where the application sits today',g:['service','decision']},
+{id:'daywise',l:'Day-wise action taken on my file',s:'The movement sheet showing each step and date',g:['service','decision']},
+{id:'notings',l:'File notings and internal remarks',s:'The internal notes \u2014 this is where reasons are actually recorded',g:['decision','service']},
+{id:'officer',l:'Name and designation of the officer dealing with the file',s:'Who is handling it',g:['service','decision']},
+{id:'timeline',l:'Prescribed processing time for such applications',s:'The official standard your case can be measured against',g:['service']},
+{id:'pending',l:'Number of similar applications pending beyond that time',s:'Shows whether you were forgotten or the queue is genuinely long',g:['service']},
+{id:'estimate',l:'Sanctioned estimate',s:'The approved cost before work began',g:['works']},
+{id:'workorder',l:'Work order issued to the contractor',s:'Date of issue and completion deadline',g:['works']},
+{id:'tender',l:'Tender notice and comparison of bids',s:'Who bid, at what price, who won',g:['works']},
+{id:'contractor',l:'Contractor name and agreement',s:'The firm engaged and its contract',g:['works']},
+{id:'mbook',l:'Measurement Book entries',s:'What was actually recorded as executed on site',g:['works']},
+{id:'inspection',l:'Inspection and quality test reports',s:'Site checks and material tests',g:['works']},
+{id:'bills',l:'Bills raised and payments released',s:'What money actually left the treasury',g:['works','finance']},
+{id:'budget',l:'Funds allotted and funds spent',s:'Allocation against actual utilisation',g:['finance']},
+{id:'sanction',l:'Sanction or approval order',s:'The order that authorised it',g:['finance','decision']},
+{id:'complaints',l:'Complaint register extract',s:'Complaints received and action recorded against each',g:['service']},
+{id:'corresp',l:'Correspondence on the matter',s:'Letters sent and received by the office',g:['decision','service']},
+{id:'rules',l:'Rules, circulars or guidelines applied',s:'The policy the office says it is following',g:['decision','service']}];
+
+const PHRASE={
+status:'The present status of the application/file bearing reference ______, as on the date of this application.',
+daywise:'A day-wise statement of action taken on the said application/file, showing the date on which it was received, each officer it moved to, and the date of each movement.',
+notings:'Certified copies of the file notings, noting sheets and internal remarks recorded on the said file.',
+officer:'The name and designation of the officer(s) who dealt with the said file, and the officer with whom it presently rests.',
+timeline:'A copy of the prescribed time limit, citizen\u2019s charter or internal circular governing the time within which such applications are to be disposed of.',
+pending:'The number of applications of the same category pending beyond the prescribed time limit, as on the date of this application.',
+estimate:'A certified copy of the sanctioned estimate, showing the approved amount and the date of sanction.',
+workorder:'A certified copy of the work order issued, showing its date of issue and the stipulated date of completion.',
+tender:'Certified copies of the tender notice, the comparative statement of bids received, and the letter of award.',
+contractor:'The name and address of the contractor or agency engaged, and a certified copy of the agreement executed with it.',
+mbook:'Certified copies of the Measurement Book entries recorded in respect of the said work.',
+inspection:'Certified copies of all inspection reports and material quality test results in respect of the said work.',
+bills:'Certified copies of all bills raised and payment vouchers passed, showing dates and amounts.',
+budget:'A statement of the funds allotted and the funds actually utilised under the relevant budget head.',
+sanction:'Certified copies of the administrative and technical sanction orders.',
+complaints:'An extract of the complaint register showing complaints received in this matter and the action recorded against each.',
+corresp:'Certified copies of all correspondence issued and received by the office in respect of the said matter.',
+rules:'A copy of the rules, circulars or guidelines under which the said decision was taken.'};
+
+const ANSWERED=[
+{id:'PA/2025/01144',t:'Road resurfacing works sanctioned in GHMC Circle 18, 2024\u201325',a:'GHMC Engineering Wing',d:'4 Nov 2025',
+ k:['road','ghmc','resurfacing','work order','pothole','repair','circle','street'],
+ s:'Reply listed 41 sanctioned road works with estimate value, contractor and completion status. Two works in Ward 112 were shown as billed but never measured.'},
+{id:'PA/2025/00871',t:'Streetlight maintenance contract and penalties deducted',a:'GHMC Electrical Wing',d:'19 Aug 2025',
+ k:['streetlight','light','ghmc','contract','penalty','maintenance'],
+ s:'Reply gave the maintenance agreement, monthly fault reports, and the penalty amounts deducted from the contractor for unresolved faults.'},
+{id:'PA/2026/00233',t:'Grounds on which EPF withdrawal claims are rejected',a:'EPFO Regional Office, Hyderabad',d:'11 Feb 2026',
+ k:['pf','epf','withdrawal','claim','rejection','uan','provident'],
+ s:'Reply set out the standard rejection codes in use and the internal circular governing claim scrutiny timelines.'},
+{id:'PA/2026/00318',t:'Average police verification time for passport applications, Telangana',a:'Regional Passport Office, Hyderabad',d:'3 Mar 2026',
+ k:['passport','police verification','delay','psk','pending'],
+ s:'Reply disclosed the prescribed 21-day norm and the district-wise average, which stood at 34 days for Hyderabad in that quarter.'},
+{id:'PA/2025/01902',t:'Unspent funds under the drain desilting head, 2023\u201325',a:'GHMC Finance Wing',d:'30 Dec 2025',
+ k:['drain','nala','desilting','budget','funds','ghmc','monsoon'],
+ s:'Reply showed allocation against utilisation across three financial years and identified the amounts surrendered unspent.'},
+{id:'PA/2026/00451',t:'Pending mutation applications beyond prescribed time, Dharani',a:'Telangana Revenue Department',d:'22 Apr 2026',
+ k:['mutation','dharani','land','pattadar','revenue','survey','pending'],
+ s:'Reply gave the prescribed 30-day norm for mutation and the count of applications pending beyond it, district by district.'},
+{id:'PA/2026/00502',t:'Answer sheet re-evaluation procedure and outcomes, CBSE',a:'CBSE Regional Office',d:'9 May 2026',
+ k:['cbse','answer sheet','revaluation','board exam','marks','re-evaluation'],
+ s:'Reply provided the re-evaluation circular and the proportion of cases in which marks changed after re-evaluation.'},
+{id:'PA/2026/00577',t:'Transformer failure and restoration times, Kukatpally division',a:'TGSPDCL',d:'2 Jun 2026',
+ k:['transformer','power cut','electricity','kukatpally','outage','spdcl'],
+ s:'Reply listed failure incidents with restoration timestamps and the prescribed restoration norm for urban divisions.'}];
+
+const OUTCOMES={
+silence:{id:'silence',l:'No reply at all',s:'The most common outcome. Becomes a deemed refusal at day 30.',day:null,r:null},
+exempt:{id:'exempt',l:'Refused, citing personal information',s:'Section 8(1)(j) used as a blanket shield over the whole request.',day:26,
+ r:{kind:'rejected',sec:'8(1)(j)',body:'With reference to your application, the information sought pertains to personal information of third parties, including contractor and officer particulars, and is exempt from disclosure under Section 8(1)(j) of the RTI Act, 2005 as amended. The application is disposed of accordingly.',given:[]}},
+partial:{id:'partial',l:'Partial reply',s:'Some records given, the inconvenient ones passed over.',day:29,
+ r:{kind:'partial',sec:null,body:'The sanctioned estimate and the work order are enclosed. As regards the remaining points, the information is voluminous and would disproportionately divert the resources of this office. Point no. 5 does not pertain to this office.',given:['estimate','workorder']}},
+fee:{id:'fee',l:'Additional fee demanded',s:'Section 7(3). Stops the clock, and often stops the citizen.',day:21,
+ r:{kind:'fee',sec:'7(3)',amount:486,body:'The information sought comprises 243 pages. As per the RTI Rules, an additional fee of \u20b9486 (243 pages \u00d7 \u20b92 per page) is payable. On receipt of the said amount the information will be furnished.',given:[]}},
+transfer:{id:'transfer',l:'Transferred elsewhere',s:'Section 6(3). The case leaves the system and the trail breaks.',day:12,
+ r:{kind:'transferred',sec:'6(3)',body:'The subject matter of the application does not pertain to this office. The application is transferred under Section 6(3) of the RTI Act, 2005 to the concerned public authority for further necessary action.',given:[]}}};
+
+const PREC={
+'8(1)(j)':[
+{r:'Sample record A',h:'Information about a public servant acting in an official capacity \u2014 name, designation, decisions signed \u2014 is not personal information shielded from disclosure.',u:'Argue that contractor and officer particulars relate to a public activity paid for from public funds.'},
+{r:'Sample record B',h:'An exemption must be applied record by record with reasons. A single sentence covering an entire application is not a valid refusal.',u:'Argue that no record-wise reasoning was given and no specific document was identified.'},
+{r:'Sample record C',h:'Where an exemption is claimed, the authority must consider whether the public interest in disclosure outweighs the protected interest, and record that consideration.',u:'Argue that the reply is silent on the public interest question altogether.'}],
+partial:[
+{r:'Sample record D',h:'Silence on a specific point of an application amounts to a refusal of that point and is separately appealable.',u:'List each unanswered point by number and treat each as its own refusal.'},
+{r:'Sample record E',h:'"Voluminous" or "disproportionate diversion of resources" is not a ground listed in Section 8. The specific exemption must be named.',u:'Argue that no statutory exemption was cited for the withheld records.'},
+{r:'Sample record F',h:'If a point does not pertain to the office, Section 6(3) requires transfer within five days, not silent disposal.',u:'Argue the point was neither answered nor transferred as the Act requires.'}],
+fee:[
+{r:'Sample record G',h:'A fee demand must show how the amount was computed and inform the applicant that the demand itself can be appealed.',u:'Ask for the basis of the page count and challenge the computation.'},
+{r:'Sample record H',h:'Where records are held electronically, charging a per-page photocopy rate for a soft copy is not sustainable.',u:'Request the same records in electronic form at the prescribed rate.'}],
+silence:[
+{r:'Sample record I',h:'Failure to reply within 30 days is a deemed refusal under Section 7(2), and the applicant may appeal at once.',u:'State the filing date, the due date, and that nothing was received.'},
+{r:'Sample record J',h:'Refusal without reasonable cause attracts the penalty provision in Section 20.',u:'Ask the Appellate Authority to consider recommending action under Section 20.'}],
+transferred:[
+{r:'Sample record K',h:'A transfer under Section 6(3) must be made within five days and the applicant must be told which authority received it.',u:'Check the transfer date against the filing date and whether the receiving office was named.'}]};
+
+const DEMOCASES={
+'RTI/2026/460118':{reg:'RTI/2026/460118',auth:'mor',subject:'delay in refund for cancelled ticket PNR 4482106571',recs:['status','daywise','notings','officer','timeline'],filedOffset:41,outcome:'silence',name:'Demo case'},
+'RTI/2026/460277':{reg:'RTI/2026/460277',auth:'epfo',subject:'rejection of EPF withdrawal claim under UAN ending 7741',recs:['status','notings','rules','officer'],filedOffset:17,outcome:'exempt',name:'Demo case'}};
+</script>
+<script>
+/* ================= LOGIC ================= */
+const STATES=["Andhra Pradesh","Assam","Bihar","Chhattisgarh","Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jharkhand","Karnataka","Kerala","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal","Andaman & Nicobar Islands","Chandigarh","Jammu & Kashmir","Ladakh","Lakshadweep","Puducherry"];
+
+/* History: saved on the device only, with a safe fallback if storage is unavailable. */
+const STORE='rtisetu.history.v1';
+function saveHistory(){
+  try{
+    const out={};
+    Object.keys(S.cases).forEach(r=>{
+      if(DEMOCASES[r])return;
+      const c=S.cases[r];
+      out[r]={reg:c.reg,auth:c.auth,subject:c.subject,recs:c.recs,outcome:c.outcome,
+        filed:c.filed.getTime(),day:c.day,appealFiled:c.appealFiled,appealDay:c.appealDay,feePaidDay:c.feePaidDay};
+    });
+    localStorage.setItem(STORE,JSON.stringify(out));
+  }catch(e){}
+}
+function loadHistory(){
+  try{
+    const raw=localStorage.getItem(STORE); if(!raw)return;
+    const obj=JSON.parse(raw);
+    Object.keys(obj).forEach(r=>{
+      const c=obj[r];
+      if(!c||!c.reg||!AUTH.find(a=>a.id===c.auth))return;
+      S.cases[r]={reg:c.reg,auth:c.auth,subject:c.subject||'',recs:c.recs||[],
+        outcome:OUTCOMES[c.outcome]?c.outcome:'silence',filed:new Date(c.filed),
+        day:+c.day||0,appealFiled:!!c.appealFiled,appealDay:c.appealDay,feePaidDay:c.feePaidDay,mine:true};
+    });
+  }catch(e){}
+}
+function clearHistory(){
+  try{localStorage.removeItem(STORE);}catch(e){}
+  Object.keys(S.cases).forEach(r=>{if(!DEMOCASES[r])delete S.cases[r];});
+  if(S.active&&!S.cases[S.active])S.active=null;
+}
+function myCases(){
+  return Object.keys(S.cases).filter(r=>!DEMOCASES[r]).map(r=>S.cases[r])
+    .sort((a,b)=>b.filed-a.filed);
+}
+function statusOf(c){
+  const k=clockFor(c);
+  if(c.appealFiled)return{t:'Appeal filed',cls:'n-info'};
+  if(k.pauseOn)return{t:'Fee demanded',cls:'n-warn'};
+  if(k.deemed)return{t:'Overdue — appeal open',cls:'n-stop'};
+  if(k.replied)return{t:'Replied',cls:'n-ok'};
+  return{t:'Awaiting reply',cls:'n-info'};
+}
+
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAY=86400000;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=d=>d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear();
+const addD=(d,n)=>new Date(d.getTime()+n*DAY);
+
+const S={
+  page:'home', lang:'en',
+  q:'', loc:'', stateSel:'', route:null, alt:null,
+  step:1, recs:[], subject:'', ref:'', from:'', to:'',
+  name:'', addr:'', mobile:'', bpl:false,
+  pay:'idle', idem:null,
+  draftOverride:null, editing:false, privacyOK:false, copied:false,
+  cases:{},                 // reg -> case
+  active:null,              // reg being viewed
+  day:0,
+  trackQuery:'', trackErr:'',
+  appealQuery:'', appealErr:'', appealText:'', appealEditing:false,
+  search:''
+};
+Object.keys(DEMOCASES).forEach(k=>{
+  const d=DEMOCASES[k];
+  S.cases[k]={reg:k,auth:d.auth,subject:d.subject,recs:d.recs,outcome:d.outcome,
+    filed:addD(new Date(),-d.filedOffset),day:d.filedOffset,appealFiled:false,appealDay:null,feePaidDay:null};
+});
+
+/* ---------- 1. ROUTER: who holds this record ---------- */
+function route(text,loc){
+  const sel=S.stateSel||'';
+  const hay=(text+' '+loc+' '+(sel==='__central'?'':sel)).toLowerCase();
+  const near=sel&&sel!=='__central'?[sel]:LOCAL.filter(t=>hay.includes(t));
+  const forceCentral=sel==='__central';
+  const scored=AUTH.map(a=>{
+    const hits=a.k.filter(k=>hay.includes(k));
+    let sc=hits.length*10;
+    if(forceCentral){ if(a.j==='central')sc+=12; else sc-=14; }
+    else if(near.length){ if(a.j==='municipal'||a.j==='state')sc+=9; if(a.j==='central')sc-=4; }
+    hits.forEach(h=>{if(h.length>7)sc+=3;});
+    return {a,sc,hits};
+  }).filter(r=>r.sc>0).sort((x,y)=>y.sc-x.sc);
+  if(!scored.length)return {none:true};
+  const top=scored[0], margin=scored[1]?top.sc-scored[1].sc:top.sc;
+  let conf=1;
+  if(top.sc>=16&&margin>=6)conf=3; else if(top.sc>=10)conf=2;
+  return {none:false,a:top.a,hits:top.hits,conf,near,
+    alts:scored.slice(1,4).map(r=>r.a),central:top.a.j==='central'};
+}
+
+
+/* ---------- Privacy scan: catch identifiers before they are ever submitted ---------- */
+const SENSITIVE=[
+ {id:'aadhaar',re:/\b[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}\b/g,label:'Aadhaar number',
+  why:'An RTI request never needs your Aadhaar number.'},
+ {id:'pan',re:/\b[A-Z]{5}\d{4}[A-Z]\b/g,label:'PAN',
+  why:'An RTI request never needs your PAN.'},
+ {id:'account',re:/\b\d{11,18}\b/g,label:'bank account number',
+  why:'An RTI request never needs your bank account number.'},
+ {id:'card',re:/\b(?:\d{4}[\s-]?){3}\d{4}\b/g,label:'card number',
+  why:'Never put a card number in any application.'},
+ {id:'pwd',re:/\b(password|pin|otp)\s*[:=]\s*\S+/gi,label:'password or PIN',
+  why:'No government office will ever ask for this.'}
+];
+function scanSensitive(text){
+  if(!text)return [];
+  const out=[];
+  SENSITIVE.forEach(p=>{
+    p.re.lastIndex=0;
+    const m=text.match(p.re);
+    if(m&&m.length)out.push({id:p.id,label:p.label,why:p.why,found:m[0]});
+  });
+  // A 10-digit run alone is usually a phone number, which is legitimate here.
+  return out.filter(x=>!(x.id==='account'&&x.found.length===10));
+}
+function redact(text){
+  let t=text;
+  SENSITIVE.forEach(p=>{p.re.lastIndex=0;t=t.replace(p.re,'[removed]');});
+  return t;
+}
+function privacyBlock(findings){
+  if(!findings.length)return '';
+  return `<div class="note n-stop"><span class="k">CHECK</span><span>
+    This looks like it contains a <b>${findings.map(f=>esc(f.label)).join('</b>, <b>')}</b>.
+    ${esc(findings[0].why)} Remove it before continuing.</span></div>
+    <div class="row" style="margin-top:0">
+      <button class="btn danger sm" id="redact">Remove it for me</button>
+      <button class="btn quiet sm" id="keepit">It is not sensitive — continue</button>
+    </div>`;
+}
+
+/* ---------- 2. WRITING CHECK ---------- */
+function writingCheck(t){
+  const low=' '+t.toLowerCase()+' ';
+  return {g:GRIEVANCE.filter(m=>low.includes(m.t)),v:VAGUE.filter(m=>low.includes(m.t))};
+}
+function suggestRecs(t){
+  const h=t.toLowerCase();
+  const w=/(road|repair|construct|drain|build|work|tender|contract|light|pipe|desilt|footpath)/.test(h);
+  const m=/(fund|budget|money|crore|lakh|spent|bill|payment|allot)/.test(h);
+  const d=/(reject|approve|permission|sanction|denied|refus|licence|license|order)/.test(h);
+  const s=/(delay|pending|status|not received|no action|complaint|waiting|month|applied)/.test(h);
+  const want=new Set();
+  if(w)['estimate','workorder','contractor','inspection','bills','tender'].forEach(x=>want.add(x));
+  if(m)['budget','bills','sanction'].forEach(x=>want.add(x));
+  if(d)['notings','sanction','rules','corresp'].forEach(x=>want.add(x));
+  if(s)['status','daywise','notings','officer','timeline','pending'].forEach(x=>want.add(x));
+  if(!want.size)['status','notings','corresp','rules'].forEach(x=>want.add(x));
+  return RECS.filter(r=>want.has(r.id));
+}
+function draftLines(recs){return recs.map(id=>PHRASE[id]).filter(Boolean);}
+function draftText(c){
+  if(!c&&S.draftOverride!==null)return S.draftOverride;
+  const a=AUTH.find(x=>x.id===(c?c.auth:(S.route&&S.route.a.id)));
+  const recs=c?c.recs:S.recs, subj=c?c.subject:S.subject;
+  const per=(S.from||S.to)&&!c?' for the period '+(S.from||'—')+' to '+(S.to||'date'):'';
+  const ref=S.ref&&!c?' (reference '+S.ref+')':'';
+  const L=draftLines(recs);
+  return ['To: The Public Information Officer, '+(a?a.n:'the concerned public authority'),'',
+   'Subject: Request for information under Section 6(1) of the Right to Information Act, 2005','',
+   'I request the following information in respect of '+(subj||'the matter below')+ref+per+':','']
+   .concat(L.map((p,i)=>(i+1)+'. '+p))
+   .concat(['','Where any part of the above is held by another public authority, kindly transfer that part under Section 6(3) within five days and inform me of the transfer.'])
+   .join('\n');
+}
+
+/* ---------- 3. STATUTORY CLOCK ---------- */
+function clockFor(c){
+  if(!c)return null;
+  const o=OUTCOMES[c.outcome], today=c.day;
+  let paused=0,pauseOn=false;
+  if(o.id==='fee'&&o.day!=null&&today>=o.day){
+    const end=c.feePaidDay!=null?c.feePaidDay:today;
+    paused=end-o.day; pauseOn=c.feePaidDay==null;
+  }
+  const due=30+paused;
+  const replied=!!(o.r&&o.day!=null&&today>=o.day);
+  const rday=replied?o.day:null;
+  const from=replied?rday:due;
+  const until=from+30;
+  const open=today>=from;
+  const deemed=!replied&&today>due;
+  const faaDue=c.appealDay!=null?c.appealDay+30:null;
+  return {o,today,due,paused,pauseOn,replied,rday,from,until,open,deemed,faaDue,
+    secondFrom:faaDue,secondUntil:faaDue!=null?faaDue+90:null};
+}
+
+/* ---------- 4. REPLY ANALYSIS ---------- */
+function analyse(c){
+  const k=clockFor(c), o=k.o, f=[];
+  let key='silence';
+  if(!k.replied){
+    key='silence';
+    f.push({l:'stop',m:'DEEMED REFUSAL',t:'Nothing arrived within 30 days. Under Section 7(2) that silence is itself a refusal, and your appeal is already open.',
+      g:'No reply of any kind was received within the period prescribed by Section 7(1). The request therefore stands refused under Section 7(2).'});
+    f.push({l:'warn',m:'SECTION 20',t:'Refusal without reasonable cause can attract a penalty on the officer. You may ask the Appellate Authority to consider it.',
+      g:'I request that the Appellate Authority consider recommending action under Section 20 in respect of the failure to respond.'});
+  }else if(o.r.kind==='rejected'){
+    key='8(1)(j)';
+    f.push({l:'stop',m:'BLANKET',t:'One sentence was used to refuse the whole request. No document was identified and no record-wise reason was given.',
+      g:'The reply refuses the application in a single sentence. No record-wise reasoning has been given and no specific document has been identified as attracting the exemption claimed.'});
+    f.push({l:'stop',m:'OFFICIAL ROLE',t:'Contractor and officer particulars in a publicly funded matter relate to a public activity. That is the weakest possible ground for a personal-information refusal.',
+      g:'The particulars of a contractor engaged on publicly funded work, and of officers acting in their official capacity, relate directly to a public activity and are not personal information of the kind the exemption protects.'});
+    f.push({l:'warn',m:'PUBLIC INTEREST',t:'The reply records no consideration of whether the public interest favours disclosure, which the scheme of Section 8 requires.',
+      g:'The reply records no consideration of whether the public interest in disclosure outweighs any protected interest, as the scheme of Section 8 requires.'});
+  }else if(o.r.kind==='partial'){
+    key='partial';
+    const miss=c.recs.filter(r=>o.r.given.indexOf(r)<0);
+    f.push({l:'stop',m:miss.length+' UNANSWERED',t:'You asked for '+c.recs.length+' categories of record and received '+o.r.given.length+'. Silence on a point is a refusal of that point, and each is separately appealable.',
+      g:'My application sought '+c.recs.length+' categories of record. Only '+o.r.given.length+' have been furnished. The remaining points have been passed over in silence, which amounts to a refusal of each of those points.'});
+    f.push({l:'stop',m:'NO SECTION',t:'"Voluminous" is not a ground listed in Section 8. No statutory exemption was cited for what was withheld.',
+      g:'The reply withholds records on the ground that they are voluminous. That is not a ground of exemption listed in Section 8, and no provision of the Act has been cited for the withholding.'});
+    f.push({l:'warn',m:'SECTION 6(3)',t:'A point said not to pertain to the office should have been transferred within five days, not left unanswered.',
+      g:'One point is said not to pertain to the office addressed. If so, Section 6(3) required that point to be transferred within five days and me to be informed. Neither was done.'});
+  }else if(o.r.kind==='fee'){
+    key='fee';
+    f.push({l:'warn',m:'CLOCK PAUSED',t:'The reply deadline is suspended from day '+o.day+' until the fee is paid. But your right to appeal against the demand itself is open now.',
+      g:'A demand for additional fee has been raised, which suspends the period for furnishing the information. I am aggrieved by the demand itself, which is appealable under Section 19(1).'});
+    f.push({l:'warn',m:'NO BASIS',t:'The demand states a page count without showing how it was arrived at, and does not tell you the demand can be appealed.',
+      g:'The demand states a page count without disclosing the basis of the computation, and does not inform me of my right to appeal against it.'});
+    f.push({l:'ok',m:'ASK SOFT COPY',t:'If the records are held electronically, a per-page photocopy rate is hard to sustain. Ask for them in electronic form.',
+      g:'To the extent the records are held in electronic form, I request that they be supplied in that form at the prescribed rate rather than at a per-page photocopy rate.'});
+  }else{
+    key='transferred';
+    f.push({l:'warn',m:'LATE TRANSFER',t:'Transferred on day '+o.day+', past the five-day window in Section 6(3), and the receiving office was not named.',
+      g:'The application was transferred on day '+o.day+', beyond the five-day period allowed by Section 6(3), and the authority to which it was transferred has not been named.'});
+    f.push({l:'stop',m:'TRAIL BROKEN',t:'You cannot tell where your application now sits or who to appeal to. On the live portal this also removes the online appeal option entirely.',
+      g:'I am unable to ascertain where my application now lies or to whom any further appeal must be addressed.'});
+  }
+  return {key,f,p:PREC[key]||[]};
+}
+
+function appealText(c){
+  const k=clockFor(c), a=analyse(c), A=AUTH.find(x=>x.id===c.auth);
+  const L=['To: The First Appellate Authority, '+A.n,'',
+   'First appeal under Section 19(1) of the Right to Information Act, 2005','',
+   '1. I filed an application dated '+fmt(c.filed)+' bearing registration number '+c.reg+'. The reply was due on or before '+fmt(addD(c.filed,k.due))+'.'];
+  let n=2;
+  if(k.replied)L.push((n++)+'. A reply dated '+fmt(addD(c.filed,k.rday))+' was received. I am aggrieved by it for the reasons below.');
+  a.f.forEach(x=>L.push((n++)+'. '+x.g));
+  L.push((n++)+'. I request that '+(k.replied?'the reply be set aside and ':'')+'the information sought be furnished in full, free of further fee, within a period fixed by this Authority.');
+  L.push('','No fee is payable on a first appeal under the Act.','','Registration number of the original application: '+c.reg);
+  return L.join('\n');
+}
+
+/* ================= VIEWS ================= */
+const NAV=[['/','Home'],['/file','File a request'],['/track','Track status'],['/appeal','First appeal'],['/mine','My requests'],['/answered','Answered requests'],['/help','Help']];
+
+function pHome(){
+  return `
+  <div class="hero">
+    <div class="eyebrow">Right to Information Act, 2005</div>
+    <h1>What do you need to know?</h1>
+    <p class="lede">Describe it the way you would say it out loud. This portal works out which office holds the record, whether it is a Central or State matter, and how the request has to be worded.</p>
+    <div class="askbox">
+      <label class="sr" for="q">Describe what you need to know</label>
+      <textarea id="q" placeholder="My passport application has been pending for two months and nobody has told me anything.">${esc(S.q)}</textarea>
+      <div class="two" style="margin-top:14px">
+        <div><label class="f" for="st">Which government does this concern?</label>
+          ${stateSelect()}</div>
+        <div style="display:flex;align-items:flex-end"><button class="btn block" id="go">Find the right office</button></div>
+      </div>
+      <div class="hint">Or start from a common situation:</div>
+      <div class="examples">
+        <button class="ex" data-ex="passport">Passport delayed</button>
+        <button class="ex" data-ex="road">Road not repaired</button>
+        <button class="ex" data-ex="land">Land mutation pending</button>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:32px">Everything else you can do</h2>
+  <div class="tiles">
+    <a class="tile" href="#/answered">
+      <span class="ic">${ico('search')}</span>
+      <h3>Search answered requests</h3>
+      <p>Someone may have already asked this. If so, the reply is public and free.</p>
+    </a>
+    <a class="tile" href="#/track">
+      <span class="ic">${ico('clock')}</span>
+      <h3>Track a request</h3>
+      <p>See the statutory deadline, not a status label. Know exactly when you can act.</p>
+    </a>
+    <a class="tile" href="#/appeal">
+      <span class="ic">${ico('scale')}</span>
+      <h3>File a first appeal</h3>
+      <p>If they refused you or stayed silent, appealing is free. We prepare it.</p>
+    </a>
+    <a class="tile" href="#/help">
+      <span class="ic">${ico('book')}</span>
+      <h3>How this works</h3>
+      <p>What you can ask for, what you cannot, the fees and the time limits.</p>
+    </a>
+  </div>
+
+`;
+}
+
+function stateSelect(){
+  return `<select id="st">
+    <option value=""${S.stateSel===''?' selected':''}>Select a State or Union Territory</option>
+    <option value="__central"${S.stateSel==='__central'?' selected':''}>Central Government (Railways, Passport, PF, Income Tax…)</option>
+    ${STATES.map(x=>`<option value="${esc(x)}"${S.stateSel===x?' selected':''}>${esc(x)}</option>`).join('')}
+  </select>`;
+}
+
+function ico(n){
+  const p={search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    scale:'<path d="M12 4v16M6 8h12M6 8l-3 6h6zM18 8l-3 6h6zM8 20h8"/>',
+    book:'<path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M9 7h7M9 11h7"/>'}[n];
+  return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
+
+/* ---------------- FILE A REQUEST ---------------- */
+const STEPNAMES=['Your problem','Right office','Already answered','Your request','Your details','Fee & filing'];
+function stepper(){
+  return '<div class="steps">'+STEPNAMES.map((n,i)=>
+    `<div class="s ${S.step===i+1?'on':(S.step>i+1?'done':'')}"><span class="n">${i+1}</span>${esc(n)}</div>`).join('')+'</div>';
+}
+
+function pFile(){
+  let body='';
+  if(S.step===1)body=fStep1();
+  else if(S.step===2)body=fStep2();
+  else if(S.step===3)body=fStep3();
+  else if(S.step===4)body=fStep4();
+  else if(S.step===5)body=fStep5();
+  else body=fStep6();
+  return '<div class="narrow">'+stepper()+body+'</div>';
+}
+
+function fStep1(){
+  return `<h1>Tell us the problem</h1>
+  <p class="lede">Plain words are fine. Do not try to sound legal — that is our job.</p>
+  <div class="card">
+    <div class="field">
+      <label class="f" for="q">What do you need to know?</label>
+      <textarea id="q" style="min-height:120px" placeholder="My passport application has been pending for two months and nobody has told me anything.">${esc(S.q)}</textarea>
+    </div>
+    <div class="field" style="margin-bottom:0">
+      <label class="f" for="st">Which government does this concern?</label>
+      <div class="help">Choose the State where this is happening. If it is a national department like Railways or Passports, choose Central Government.</div>
+      ${stateSelect()}
+    </div>
+    <div class="note n-info" style="margin-top:16px"><span class="k">PRIVACY</span><span>Please do not enter your Aadhaar, PAN, bank account, card or password. An RTI request never needs them, and nothing you type here is sent anywhere.</span></div>
+    <div id="pz">${privacyBlock(scanSensitive(S.q))}</div>
+    <div class="row"><button class="btn" id="n1" ${scanSensitive(S.q).length&&!S.privacyOK?'disabled':''}>Find the right office</button></div>
+  </div>`;
+}
+
+function fStep2(){
+  const r=S.route;
+  if(!r||r.none)return `<h1>We could not place this yet</h1>
+    <p class="lede">Add a little more — the office, the scheme, the service or the place involved.</p>
+    <div class="row"><button class="btn quiet" id="b2">Go back</button></div>`;
+  const a=r.a, ok=r.central;
+  return `<h1>${ok?'This is a Central Government matter':'This is not a Central matter'}</h1>
+  <p class="lede">Picking the wrong one is the most expensive mistake in RTI. A request meant for a State body, filed on the Central portal, is returned and the fee is not refunded.</p>
+  <div class="verdict ${ok?'ok':'state'}">
+    <div class="top">
+      <div class="k">${ok?'Central Government':'State / other jurisdiction'}</div>
+      <div class="who">${esc(a.n)}</div>
+      <div class="parent">${esc(a.p)}</div>
+    </div>
+    <div class="bd">
+      <div class="conf">How sure we are
+        <span class="bars">${[1,2,3].map(i=>`<i class="${i<=r.conf?'f':''}"></i>`).join('')}</span>
+        <span class="muted">${['','low','fairly sure','confident'][r.conf]}</span>
+      </div>
+      <p style="margin:0 0 14px;font-size:15px" class="muted">Matched on <b style="color:var(--ink)">${r.hits.slice(0,4).map(esc).join('</b>, <b style="color:var(--ink)">')}</b>${r.near.length?` and the State you chose, <b style="color:var(--ink)">${esc(r.near[0])}</b>`:''}.</p>
+      ${ok?`<div class="note n-ok"><span class="k">FILE HERE</span><span>You can continue. When it is ready we will hand you the finished application and send you to <a href="${esc(a.link)}" target="_blank" rel="noopener">rtionline.gov.in</a>, where no account is needed and the fee is ₹10.</span></div>`
+          :`<div class="note n-stop"><span class="k">STOP</span><span>This belongs to <b>${esc(a.p)}</b>. Filing it centrally would be returned with no refund. It must go to <a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.link.replace('https://','').replace(/\/$/,''))}</a>.</span></div>`}
+      ${a.note?`<div class="note ${ok?'n-info':'n-warn'}"><span class="k">${ok?'NOTE':'BEFORE YOU GO'}</span><span>${esc(a.note)}</span></div>`:''}
+      <div class="alts">
+        <div class="eyebrow" style="margin-bottom:4px">If that is not right</div>
+        ${r.alts.length?r.alts.map(x=>`<div class="alt"><button class="altbtn" data-alt="${x.id}">${esc(x.n)}</button><span class="tagj">${esc(x.j)}</span></div>`).join('')
+          :'<div class="alt"><span class="muted">No close alternative found.</span></div>'}
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <button class="btn" id="n2">${ok?'Continue':'Continue anyway — prepare my application'}</button>
+    <button class="btn quiet" id="b2">Change what I wrote</button>
+  </div>
+  ${ok?'':`<p class="small muted" style="margin-top:12px">We will still write the application for you. You will paste it into the State portal, so nothing is retyped.</p>`}`;
+}
+
+function fStep3(){
+  const hay=(S.q+' '+S.subject+' '+S.loc).toLowerCase();
+  const hits=ANSWERED.map(c=>({c,n:c.k.filter(k=>hay.includes(k)).length})).filter(x=>x.n>0)
+    .sort((a,b)=>b.n-a.n).slice(0,3);
+  return `<h1>${hits.length?'This may already be answered':'Nothing on record yet'}</h1>
+  <p class="lede">${hits.length?'These requests were answered earlier and the replies are public. If one of them covers your question, you do not need to file anything at all.':'No earlier reply matches your question, so filing is the right next step.'}</p>
+  ${hits.map(h=>`<div class="res">
+      <div class="id">${esc(h.c.id)}</div>
+      <h3>${esc(h.c.t)}</h3>
+      <p>${esc(h.c.s)}</p>
+      <div class="by"><span>${esc(h.c.a)}</span><span>Answered ${esc(h.c.d)}</span></div>
+    </div>`).join('')}
+  <div class="row">
+    <button class="btn" id="n3">${hits.length?'None of these — continue':'Continue'}</button>
+    <button class="btn quiet" id="b3">Back</button>
+  </div>`;
+}
+
+function fStep4(){
+  const w=writingCheck(S.q), sug=suggestRecs(S.q);
+  const L=draftLines(S.recs), txt=draftText(null), a=S.route.a;
+  return `<h1>What exactly are you asking for?</h1>
+  <p class="lede">An office must hand over records it already holds. It cannot be made to explain itself, promise a date, or fix anything. So we ask for the documents that contain the answer instead.</p>
+
+  ${w.g.length?`<div class="card">
+    <h3>What you wrote reads as a complaint</h3>
+    <p class="small muted" style="margin:4px 0 14px">These phrases would get the request refused. We are not using them.</p>
+    ${w.g.slice(0,4).map(x=>`<div class="note n-warn"><span class="k">"${esc(x.t)}"</span><span>${esc(x.w)}</span></div>`).join('')}
+  </div>`:''}
+  ${w.v.length?`<div class="card">${w.v.map(x=>`<div class="note n-stop"><span class="k">"${esc(x.t)}"</span><span>${esc(x.w)}</span></div>`).join('')}</div>`:''}
+
+  <div class="card">
+    <h3>Pick the records to ask for</h3>
+    <p class="small muted" style="margin:4px 0 14px">Each one becomes a numbered point. If the office ignores a point, that point alone can be appealed.</p>
+    <div class="chips">${sug.map(r=>{
+      const on=S.recs.indexOf(r.id)>=0;
+      return `<button class="chip" data-rec="${r.id}" aria-pressed="${on}">
+        <span class="bx">${on?'<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.8 2.8L10 3.6"/></svg>':''}</span>
+        <span><span class="ttl">${esc(r.l)}</span><span class="sub">${esc(r.s)}</span></span></button>`;}).join('')}
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Pin it down</h3>
+    <p class="small muted" style="margin:4px 0 14px">Without a specific place, file number or period, an office can lawfully call the request too broad.</p>
+    <div class="field"><label class="f" for="subj">What is this about?</label>
+      <input type="text" id="subj" value="${esc(S.subject)}" placeholder="my passport application at Regional Passport Office, Hyderabad"></div>
+    <div class="field"><label class="f" for="ref">File, application or reference number <span class="muted small">(if you have one)</span></label>
+      <input type="text" id="ref" value="${esc(S.ref)}" placeholder="AB1234567"></div>
+    <div class="two" style="margin-bottom:0">
+      <div><label class="f" for="from">Period from</label><input type="text" id="from" value="${esc(S.from)}" placeholder="1 April 2026"></div>
+      <div><label class="f" for="to">Period to</label><input type="text" id="to" value="${esc(S.to)}" placeholder="today"></div>
+    </div>
+  </div>
+
+  <div class="note n-warn"><span class="k">REVIEW BEFORE FILING</span><span>This draft was prepared automatically. <b>Nothing has been filed.</b> Check the office, the dates, the reference number and each question before you submit it anywhere.</span></div>
+  ${S.editing
+    ? `<div class="card"><label class="f" for="dedit">Edit the application</label>
+        <textarea id="dedit" style="min-height:340px;font-family:var(--mono);font-size:14px;line-height:1.6">${esc(S.draftOverride!==null?S.draftOverride:draftText(null))}</textarea>
+        <div class="row"><button class="btn sm" id="dsave">Save changes</button><button class="btn quiet sm" id="dreset">Undo my edits</button></div></div>`
+    : `<div class="appl" id="pv">${applHTML()}</div>`}
+  <div class="row">
+    <button class="btn quiet sm" id="dedit-btn">${S.editing?'Stop editing':'Edit draft'}</button>
+    <button class="btn quiet sm" id="dcopy">${S.copied?'Copied':'Copy draft'}</button>
+  </div>
+  <div id="pz">${privacyBlock(scanSensitive(S.subject+' '+S.ref))}</div>
+  <div class="row">
+    <button class="btn" id="n4" ${(S.recs.length&&!(scanSensitive(S.subject+' '+S.ref).length&&!S.privacyOK))?'':'disabled'}>Continue</button>
+    <button class="btn quiet" id="b4">Back</button>
+  </div>
+  ${S.recs.length?'':'<p class="small muted" style="margin-top:10px">Select at least one record to continue.</p>'}`;
+}
+
+function applHTML(){
+  const a=S.route.a, L=draftLines(S.recs), txt=draftText(null);
+  if(S.draftOverride!==null)return `<div class="hd"><span>Your application (edited by you)</span><span class="sec">s. 6(1)</span></div>
+    <div style="white-space:pre-wrap">${esc(S.draftOverride)}</div>
+    <div class="ft"><span>${txt.length} of 3000 characters</span><span>Your own wording</span></div>`;
+  const per=(S.from||S.to)?' for the period '+(S.from||'—')+' to '+(S.to||'date'):'';
+  const ref=S.ref?' (reference '+S.ref+')':'';
+  return `<div class="hd"><span>Your application</span><span class="sec">s. 6(1)</span></div>
+    <div><b>To:</b> The Public Information Officer, ${esc(a.n)}</div>
+    <div style="margin-top:7px"><b>Subject:</b> Request for information under the Right to Information Act, 2005</div>
+    <div style="margin-top:13px">I request the following information in respect of ${esc(S.subject||'the matter below')}${esc(ref)}${esc(per)}:</div>
+    ${L.length?`<ol>${L.map(p=>`<li>${esc(p)}</li>`).join('')}</ol>`:'<p class="muted" style="margin-top:10px">Choose the records above and the numbered points will appear here.</p>'}
+    ${L.length?`<div style="margin-top:13px">Where any part of the above is held by another public authority, kindly transfer that part under Section 6(3) within five days and inform me of the transfer.</div>`:''}
+    <div class="ft"><span>${txt.length} of 3000 characters</span><span>${txt.length>3000?'Over the limit':'No file upload needed'}</span></div>`;
+}
+
+function fStep5(){
+  return `<h1>Your details</h1>
+  <p class="lede">Only what the Act requires. Nothing more is asked for, and nothing more is stored.</p>
+  <div class="card">
+    <div class="field"><label class="f" for="nm">Full name</label><input type="text" id="nm" value="${esc(S.name)}" placeholder="As you would sign it"></div>
+    <div class="field"><label class="f" for="ad">Address for the reply</label>
+      <div class="help">The reply is sent here. A postal address is required even if you also give an email.</div>
+      <textarea id="ad" style="min-height:80px">${esc(S.addr)}</textarea></div>
+    <div class="field"><label class="f" for="mb">Mobile number</label>
+      <div class="help">Used only to tell you when a deadline is near.</div>
+      <input type="text" id="mb" value="${esc(S.mobile)}" placeholder="10 digits"></div>
+    <div class="field" style="margin-bottom:0">
+      <button class="chip" id="bpl" aria-pressed="${S.bpl}" style="width:100%">
+        <span class="bx">${S.bpl?'<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.8 2.8L10 3.6"/></svg>':''}</span>
+        <span><span class="ttl">I hold a Below Poverty Line card</span><span class="sub">No fee is payable. You will be asked for the card only at the official portal.</span></span></button>
+    </div>
+  </div>
+  <div class="note n-info"><span class="k">NOT ASKED</span><span>We never ask for Aadhaar, PAN, passport number, bank details or any password. If any RTI site asks you for these to file a request, it does not need them.</span></div>
+  <div class="row"><button class="btn" id="n5">Continue to filing</button><button class="btn quiet" id="b5">Back</button></div>`;
+}
+
+const PAYSTATES=[['draft','Ready to file'],['init','Payment started'],['proc','Payment processing — do not pay again'],['recv','Fee received, registration pending'],['done','Filed — registration number issued'],['fail','Payment failed — nothing was filed']];
+
+function fStep6(){
+  const fee=S.bpl?0:10, cur=S.pay, order=PAYSTATES.map(p=>p[0]), idx=order.indexOf(cur==='idle'?'draft':cur);
+  const a=S.route.a;
+  return `<h1>Filing</h1>
+  <p class="lede">You will always be told exactly where your request stands. You will never be left guessing whether money left your account for nothing.</p>
+  <div class="card">
+    <h3>Where your request is</h3>
+    <p class="small muted" style="margin:4px 0 14px">One state at a time. Never ambiguous.</p>
+    <div class="pay">${PAYSTATES.map(([k,l],i)=>{
+      let c='';
+      if(k==='fail')c=cur==='fail'?'err':'';
+      else if(cur==='fail')c=i===0?'done':'';
+      else if(i<idx)c='done'; else if(i===idx)c='cur';
+      const m=c==='done'?'✓':c==='cur'?'▸':c==='err'?'✕':'·';
+      return `<div class="st ${c}"><span class="m">${m}</span><span>${esc(l)}</span></div>`;}).join('')}
+    </div>
+    ${S.idem?`<p class="small muted" style="margin-top:12px;font-family:var(--mono);font-size:12px">Safety key ${esc(S.idem)} — if you press pay twice, this makes a second charge impossible.</p>`:''}
+    ${cur==='proc'?`<div class="note n-warn" style="margin-top:14px"><span class="k">WAIT</span><span>₹${fee} has left your account. Do not pay again. We are matching it now and will resolve this in minutes, not in 48 hours.</span></div>`:''}
+    ${cur==='recv'?`<div class="note n-ok" style="margin-top:14px"><span class="k">SAFE</span><span>Fee received and matched. Your registration number is being issued. Nothing further is needed from you.</span></div>`:''}
+    ${cur==='fail'?`<div class="note n-stop" style="margin-top:14px"><span class="k">FAILED</span><span>The payment did not go through and no request was created, so nothing is pending. You can try again safely.</span></div>`:''}
+    <div class="row">
+      ${(cur==='idle'||cur==='draft')?`<button class="btn" id="pay">${fee?'Pay ₹10 and file':'File now — no fee (BPL)'}</button><button class="btn quiet sm" id="fail">Show me what a failed payment looks like</button>`:''}
+      ${cur==='fail'?`<button class="btn" id="pay">Try again</button>`:''}
+      ${cur==='done'?`<button class="btn" id="opencase">Open my request</button>`:''}
+      ${(cur==='idle'||cur==='draft')?`<button class="btn quiet sm" id="b6">Back</button>`:''}
+    </div>
+  </div>
+  ${cur==='done'&&S.active?`<div class="note n-ok"><span class="k">DEMONSTRATION</span><span>Reference <b>${esc(S.active)}</b> was created <b>in this prototype only</b>. No money moved and no government office has received anything. To file for real, copy your application and open the official portal below.</span></div>
+  <div class="card"><h3>File it for real</h3>
+    <p class="small muted" style="margin:5px 0 0">Your application is ready. Copy it, then open the official portal and paste it in — nothing needs retyping.</p>
+    <div class="row">
+      <button class="btn" id="fcopy">${S.copied?'Copied — paste it there':'Copy my application'}</button>
+      <a class="btn ghost" href="${esc(S.route.a.link)}" target="_blank" rel="noopener">Open ${esc(S.route.a.j==='central'?'rtionline.gov.in':S.route.a.link.replace('https://','').replace(/\/$/,''))}</a>
+    </div>
+  </div>
+  <div class="note n-info"><span class="k">NEXT</span><span>The office has 30 days. We will tell you the moment that period ends, because at that point a free appeal opens automatically whether they reply or not.</span></div>`:''}
+  ${(cur==='idle'||cur==='draft')?`<div class="card"><h3>What happens after this</h3>
+    <p class="small muted" style="margin:6px 0 0">Your request goes to ${esc(a.n)}. The Act gives them 30 days. If they stay silent, that silence is legally a refusal and you may appeal at no cost. We will track all of it for you.</p></div>`:''}`;
+}
+
+/* ---------------- TRACK ---------------- */
+function RAILSTAGES(c,k){
+  const br=k.deemed;
+  return [
+    {sec:'s. 6(1)',lb:'Filed',day:0,st:'done'},
+    {sec:k.o.id==='fee'?'s. 7(3)':'s. 7(1)',
+     lb:k.replied?(k.o.r.kind==='rejected'?'Refused':k.o.r.kind==='partial'?'Part answered':k.o.r.kind==='fee'?'Fee demanded':'Transferred out'):'Reply due',
+     day:k.replied?k.rday:k.due, st:k.replied?'done':(br?'br':(k.today>=k.due?'br':'now'))},
+    {sec:'s. 7(2)',lb:br?'Deemed refusal':'Deemed refusal',day:k.due,st:br?'br':(k.replied?'pend':'pend')},
+    {sec:'s. 19(1)',lb:c.appealFiled?'Appeal filed':'First appeal',day:c.appealFiled?c.appealDay:k.from,
+     st:c.appealFiled?'done':(k.open?'now':'pend')},
+    {sec:'s. 19(3)',lb:'Second appeal',day:k.secondFrom,st:'pend'}
+  ];
+}
+
+function RAILHEAD(c,k,d0){
+  const br=k.deemed;
+  let headline,sub;
+  if(br&&!c.appealFiled){headline='They are past the deadline';sub=(k.today-k.due)+' days overdue. Your free appeal is open.';}
+  else if(c.appealFiled){headline='Appeal filed';sub='The Appellate Authority has 30 days, extendable to 45 with written reasons.';}
+  else if(k.pauseOn){headline='Clock paused';sub='A fee was demanded on day '+k.rday+'. The deadline is suspended until it is paid or challenged.';}
+  else if(k.replied){headline='They replied';sub='Received on day '+k.rday+'. You can appeal until '+fmt(addD(d0,k.until))+'.';}
+  else {headline=(k.due-k.today)+' days left';sub='Reply due by '+fmt(addD(d0,k.due))+'. Nothing for you to do yet.';}
+  return {headline,sub};
+}
+
+function railHTML(c){
+  const k=clockFor(c), d0=c.filed, br=k.deemed;
+  return `<div class="rail ${br?'br':''}" id="rail"><div id="railbody">${railBodyHTML(c)}</div>
+    <div class="tt">
+      <div class="lbl">Move time forward to see what happens</div>
+      <input type="range" id="tt" min="0" max="120" value="${k.today}" aria-label="Day since filing">
+      <div class="now" id="ttnow">Day ${k.today} \u00b7 ${esc(fmt(addD(d0,k.today)))}</div>
+    </div>
+  </div>`;
+}
+
+function railBodyHTML(c){
+  const k=clockFor(c), d0=c.filed, br=k.deemed;
+  const stages=RAILSTAGES(c,k);
+  const doneCount=stages.filter(s=>s.st==='done'||s.st==='br').length;
+  const pct=Math.max(8,Math.min(100,(doneCount-0.5)/stages.length*100+10));
+  const A=AUTH.find(x=>x.id===c.auth);
+  const hs=RAILHEAD(c,k,d0);
+  return `<div class="railhd">
+      <div>
+        <div class="rn">${esc(c.reg)}</div>
+        <div class="big ${br?'red':''}">${esc(hs.headline)}</div>
+        <div class="muted small" style="margin-top:3px">${esc(hs.sub)}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="muted small">Filed with</div>
+        <div style="font-weight:600;max-width:26ch">${esc(A.n)}</div>
+      </div>
+    </div>
+    <div class="track">
+      <div class="tline"></div><div class="tfill ${br?'red':''}" style="width:${pct}%"></div>
+      <div class="marks">${stages.map(s=>`<div class="mk ${s.st}">
+        <div class="dot"></div>
+        <div class="lb">${esc(s.lb)}</div>
+        <div class="dy">${s.day!=null?'day '+s.day:'—'}</div>
+      </div>`).join('')}</div>
+    </div>`;
+}
+
+function eventsHTML(c){
+  const k=clockFor(c),d0=c.filed,ev=[];
+  ev.push({d:0,t:'Request filed',b:'Registration number '+c.reg+' issued.',br:false});
+  ev.push({d:0,t:'Sent to the office',b:'Received by the Nodal Officer, who passes it to the Public Information Officer. On the existing portal this step is invisible to you, but the 30-day clock is already running.',br:false});
+  if(k.replied)ev.push({d:k.rday,t:k.o.r.kind==='fee'?'Additional fee demanded':k.o.r.kind==='rejected'?'Request refused':k.o.r.kind==='partial'?'Part of the records supplied':'Transferred to another office',b:k.o.r.body,br:k.o.r.kind==='rejected'});
+  if(k.deemed)ev.push({d:k.due+1,t:'Deemed refusal',b:'Nothing arrived. The Act now treats the silence as a refusal, and your appeal is open at no cost.',br:true});
+  if(c.appealFiled)ev.push({d:c.appealDay,t:'First appeal filed',b:'Sent to the First Appellate Authority. No fee was payable.',br:false});
+  ev.sort((a,b)=>a.d-b.d);
+  return ev.map(e=>`<div class="ev ${e.br?'br':''}">
+    <div class="d">DAY ${e.d} · ${esc(fmt(addD(d0,e.d)))}</div>
+    <div class="t">${esc(e.t)}</div><div class="b">${esc(e.b)}</div></div>`).join('');
+}
+
+function pTrack(){
+  const c=S.active?S.cases[S.active]:null;
+  if(!c)return `<div class="narrow">
+    <h1>Track a request</h1>
+    <p class="lede">Enter the registration number you were given when you filed.</p>
+    <div class="card">
+      <div class="field" style="margin-bottom:14px">
+        <label class="f" for="tq">Registration number</label>
+        <input type="text" id="tq" value="${esc(S.trackQuery)}" placeholder="RTI/2026/460118">
+      </div>
+      ${S.trackErr?`<div class="note n-stop"><span class="k">NOT FOUND</span><span>${esc(S.trackErr)}</span></div>`:''}
+      <button class="btn" id="tgo">Show my request</button>
+    </div>
+    <div class="card">
+      <h3>Try one of these</h3>
+      <p class="small muted" style="margin:4px 0 12px">Sample requests so you can see how tracking behaves.</p>
+      ${Object.keys(DEMOCASES).map(r=>{
+        const d=S.cases[r], A=AUTH.find(x=>x.id===d.auth);
+        return `<div class="alt"><button class="altbtn" data-track="${esc(r)}">${esc(r)} — ${esc(A.n)}</button><span class="tagj">day ${d.day}</span></div>`;
+      }).join('')}
+    </div>
+  </div>`;
+  const k=clockFor(c);
+  return `<h1>Your request</h1>
+  <p class="lede">Not a status label — the actual legal position, worked out from the dates.</p>
+  ${railHTML(c)}
+  <div id="trackrest">${trackRestHTML(c)}</div>`;
+}
+
+function trackRestHTML(c){
+  const k=clockFor(c);
+  return `
+  ${k.deemed&&!c.appealFiled?`<div class="note n-stop"><span class="k">DAY ${k.today}</span><span><b>The office is in breach.</b> Silence past thirty days is a refusal under Section 7(2). Your appeal is open until ${esc(fmt(addD(c.filed,k.until)))} and costs nothing.</span></div>`:''}
+  ${k.pauseOn?`<div class="note n-warn"><span class="k">PAUSED</span><span>A fee demand under Section 7(3) has stopped the deadline. It stays stopped until you pay or challenge it — which is exactly why it is used to stall. You can appeal the demand itself right now.</span></div>`:''}
+  <div class="grid2">
+    <div class="card"><h3>What has happened</h3><div style="margin-top:14px">${eventsHTML(c)}</div></div>
+    <div>
+      <div class="card"><h3>What you can do now</h3>
+        ${k.open&&!c.appealFiled?`<p class="small muted" style="margin:6px 0 0">A first appeal is free and we will prepare it, with the grounds set out.</p>
+          <div class="row"><button class="btn danger" id="toappeal">Prepare my first appeal</button></div>`
+          :c.appealFiled?`<p class="small muted" style="margin:6px 0 0">Your appeal has been filed. The Authority has 30 days, extendable to 45 with written reasons. If it stays silent, a second appeal opens.</p>`
+          :`<p class="small muted" style="margin:6px 0 0">Nothing yet. We will tell you on day ${k.due} whether they replied, and if they did not, your free appeal opens automatically that day.</p>`}
+      </div>
+      <div class="card"><h3>Change the outcome</h3>
+        <p class="small muted" style="margin:4px 0 12px">This prototype lets you see how each realistic ending is handled.</p>
+        ${Object.keys(OUTCOMES).map(o=>{
+          const on=c.outcome===o;
+          return `<button class="chip" data-out="${o}" aria-pressed="${on}" style="width:100%;margin-bottom:8px">
+            <span class="bx">${on?'<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5l2.8 2.8L10 3.6"/></svg>':''}</span>
+            <span><span class="ttl">${esc(OUTCOMES[o].l)}</span><span class="sub">${esc(OUTCOMES[o].s)}</span></span></button>`;}).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="row"><button class="btn quiet" id="tclear">Track a different request</button></div>`;
+}
+
+/* ---------------- APPEAL ---------------- */
+function pAppeal(){
+  const c=S.active?S.cases[S.active]:null;
+  if(!c)return `<div class="narrow">
+    <h1>File a first appeal</h1>
+    <p class="lede">If the office refused you, answered partly, or said nothing at all, you can appeal. It is free, and you do not need a lawyer.</p>
+    <div class="card">
+      <div class="field" style="margin-bottom:14px">
+        <label class="f" for="aq">Registration number of your original request</label>
+        <input type="text" id="aq" value="${esc(S.appealQuery)}" placeholder="RTI/2026/460118">
+      </div>
+      ${S.appealErr?`<div class="note n-stop"><span class="k">NOT FOUND</span><span>${esc(S.appealErr)}</span></div>`:''}
+      <button class="btn" id="ago">Check my appeal rights</button>
+    </div>
+    <div class="card"><h3>When you can appeal</h3>
+      <div class="qa"><h3>They said nothing for 30 days</h3><p>That is a deemed refusal under Section 7(2). You may appeal immediately.</p></div>
+      <div class="qa"><h3>They refused</h3><p>You may appeal from the date of the refusal — you do not have to wait 30 days.</p></div>
+      <div class="qa"><h3>They answered only part of it</h3><p>Silence on a point is a refusal of that point. Each unanswered point is appealable.</p></div>
+      <div class="qa"><h3>They demanded a large fee</h3><p>The demand itself can be appealed, straight away.</p></div>
+    </div>
+  </div>`;
+  const k=clockFor(c);
+  if(!k.open)return `<div class="narrow"><h1>Not yet</h1>
+    <p class="lede">Request ${esc(c.reg)} is on day ${k.today}. The office still has ${k.due-k.today} days to reply, so there is nothing to appeal against.</p>
+    <div class="note n-info"><span class="k">DAY ${k.due}</span><span>If nothing arrives by ${esc(fmt(addD(c.filed,k.due)))}, your free appeal opens automatically and we will tell you.</span></div>
+    <div class="row"><button class="btn quiet" id="aclear">Use a different number</button><a class="btn ghost" href="#/track">Track this request</a></div></div>`;
+  const a=analyse(c);
+  if(!S.appealText)S.appealText=appealText(c);
+  return `<h1>${k.replied?'What they said, and what is wrong with it':'They said nothing'}</h1>
+  <p class="lede">This is where people usually give up. You do not have to.</p>
+  <div class="grid2">
+    <div>
+      <div class="card">
+        <h3>Their reply</h3>
+        <div class="pio" style="margin-top:12px">
+          <div class="h">${k.replied?'From the Public Information Officer · day '+k.rday+(k.o.r.sec?' · section '+k.o.r.sec:''):'Nothing received'}</div>
+          ${k.replied?esc(k.o.r.body):'<span class="muted">Thirty days passed with no acknowledgement, no transfer and no refusal.</span>'}
+        </div>
+      </div>
+      <div class="card">
+        <h3>Grounds we found</h3>
+        <p class="small muted" style="margin:4px 0 14px">${a.f.length} ground${a.f.length>1?'s':''} of appeal.</p>
+        ${a.f.map(x=>`<div class="note n-${x.l==='stop'?'stop':x.l==='warn'?'warn':'ok'}"><span class="k">${esc(x.m)}</span><span>${esc(x.t)}</span></div>`).join('')}
+      </div>
+      <div class="card">
+        <h3>Where this has gone the other way</h3>
+        <p class="small muted" style="margin:4px 0 10px">Sample records for this prototype. A live version would search published Information Commission decisions.</p>
+        ${a.p.map(p=>`<div class="qa"><h3 style="font-size:15px">${esc(p.h)}</h3><p class="small">Use it: ${esc(p.u)}</p></div>`).join('')}
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Your appeal</h3>
+        <p class="small muted" style="margin:4px 0 12px">Read it. Change anything you disagree with. Nothing is sent until you say so.</p>
+        <textarea id="ax" style="min-height:420px;font-size:14.5px;line-height:1.6;font-family:var(--mono)">${esc(S.appealText)}</textarea>
+        <div class="note n-ok" style="margin-top:14px"><span class="k">FREE</span><span>A first appeal costs nothing under the Act. If any site asks you to pay for one, that is wrong.</span></div>
+        <div class="row">
+          ${c.appealFiled?`<span class="muted small">Filed on day ${c.appealDay}.</span>`:`<button class="btn danger" id="afile">I have read it — file this appeal</button>`}
+          <button class="btn quiet" id="aback">Back to tracking</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------------- ANSWERED ---------------- */
+function pAnswered(){
+  const q=S.search.trim().toLowerCase();
+  const list=q?ANSWERED.map(c=>({c,n:c.k.filter(k=>q.includes(k)||k.includes(q)).length+(c.t.toLowerCase().indexOf(q)>=0?2:0)}))
+      .filter(x=>x.n>0).sort((a,b)=>b.n-a.n).map(x=>x.c):ANSWERED;
+  return `<div class="narrow">
+  <h1>Requests already answered</h1>
+  <p class="lede">Once an office answers a request, the reply is a public document. If your question has already been asked, you can have the answer now, free, and file nothing.</p>
+  <div class="card">
+    <label class="f" for="sq">What are you looking for?</label>
+    <input type="text" id="sq" value="${esc(S.search)}" placeholder="road works, passport delay, PF claim, land mutation">
+    <div class="row"><button class="btn" id="sgo">Search</button>${S.search?'<button class="btn quiet" id="sclr">Clear</button>':''}</div>
+  </div>
+  <p class="small muted">${list.length} ${list.length===1?'reply':'replies'}${q?' matching "'+esc(S.search)+'"':' on record'}</p>
+  ${list.length?list.map(c=>`<div class="res">
+      <div class="id">${esc(c.id)}</div>
+      <h3>${esc(c.t)}</h3>
+      <p>${esc(c.s)}</p>
+      <div class="by"><span>${esc(c.a)}</span><span>Answered ${esc(c.d)}</span></div>
+    </div>`).join('')
+    :`<div class="card"><h3>No match</h3><p class="small muted" style="margin:5px 0 0">Nothing here answers that yet, so filing is the right next step.</p><div class="row"><a class="btn" href="#/file">File a request</a></div></div>`}
+  </div>`;
+}
+
+
+/* ---------------- MY REQUESTS ---------------- */
+function pMine(){
+  const list=myCases();
+  if(!list.length)return `<div class="narrow">
+    <h1>My requests</h1>
+    <p class="lede">Everything you have filed here, with the deadline that matters for each one.</p>
+    <div class="card" style="text-align:center;padding:44px 22px">
+      <h3>You have not filed anything yet</h3>
+      <p class="small muted" style="margin:8px auto 0;max-width:48ch">When you file a request, it will appear here with its deadline, so you never have to remember a registration number again.</p>
+      <div class="row" style="justify-content:center"><a class="btn" href="#/file">File your first request</a></div>
+    </div>
+  </div>`;
+  return `<div class="narrow">
+  <h1>My requests</h1>
+  <p class="lede">Everything you have filed here, with the deadline that matters for each one.</p>
+  ${list.map(c=>{
+    const k=clockFor(c), st=statusOf(c), A=AUTH.find(x=>x.id===c.auth);
+    let when;
+    if(c.appealFiled)when='Appeal filed on day '+c.appealDay;
+    else if(k.deemed)when=(k.today-k.due)+' days overdue';
+    else if(k.replied)when='Replied on day '+k.rday;
+    else when=(k.due-k.today)+' days left';
+    return `<div class="res">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div style="min-width:0">
+          <div class="id">${esc(c.reg)}</div>
+          <h3 style="margin:5px 0 4px">${esc(c.subject||'Request')}</h3>
+          <p style="font-size:14px">${esc(A.n)}</p>
+        </div>
+        <span class="note ${st.cls}" style="margin:0;padding:7px 11px;font-size:13px;white-space:nowrap">${esc(st.t)}</span>
+      </div>
+      <div class="by" style="justify-content:space-between">
+        <span>Filed ${esc(fmt(c.filed))} · ${esc(when)}</span>
+        <button class="altbtn" data-open="${esc(c.reg)}">Open</button>
+      </div>
+    </div>`;}).join('')}
+  <div class="card">
+    <p class="small muted" style="margin:0 0 12px">Saved on this device only. Nothing is sent anywhere.</p>
+    <button class="btn quiet sm" id="hclear">Clear my history</button>
+  </div>
+  </div>`;
+}
+
+/* ---------------- HELP ---------------- */
+function pHelp(){
+  return `<div class="narrow">
+  <h1>How the Right to Information works</h1>
+  <p class="lede">The parts that decide whether your request succeeds, in plain language.</p>
+
+  <div class="card"><h2>What you can ask for</h2>
+    <div class="qa"><h3>Records that already exist</h3><p>Files, orders, notings, bills, registers, inspection reports, contracts, correspondence, tenders, measurements, statistics an office already keeps.</p></div>
+    <div class="qa"><h3>Certified copies</h3><p>You can ask for attested copies of documents, not just to be told what they say.</p></div>
+    <div class="qa"><h3>Inspection of work or records</h3><p>You can ask to inspect a file or a public work in person.</p></div>
+  </div>
+
+  <div class="card"><h2>What you cannot ask for</h2>
+    <div class="qa"><h3>Explanations</h3><p>An officer cannot be made to justify a decision. But the file notings usually contain the reasoning, and those you <b>can</b> ask for. That is the way around it.</p></div>
+    <div class="qa"><h3>Promises about the future</h3><p>"When will it be done" cannot be answered. Instead ask for the prescribed time limit and how many cases are pending beyond it. That tells you the same thing, with proof.</p></div>
+    <div class="qa"><h3>Action against anybody</h3><p>An RTI gets you documents. It cannot punish, transfer or discipline an officer.</p></div>
+    <div class="qa"><h3>Opinions or advice</h3><p>An office answers with records, not with views on whether something was fair.</p></div>
+  </div>
+
+  <div class="card"><h2>Why we never ask you to pick a Ministry</h2>
+    <p class="small muted" style="margin:0 0 12px">Knowing which arm of government holds a record is not something a citizen can be expected to know. Choosing wrong is what costs people their fee and thirty days. So that decision sits with the portal, not with you.</p>
+    <div class="qa"><h3>Before you pay anything, we check whether the answer already exists</h3><p>A large share of requests ask for records an office has already released to somebody else. Those replies are public documents. If yours is among them, you get it immediately, for free, and file nothing.</p></div>
+  </div>
+
+  <div class="card"><h2>Fees</h2>
+    <table class="deadline-tb">
+      <tr><th>Situation</th><th>What you pay</th></tr>
+      <tr><td>Central Government request</td><td>₹10</td></tr>
+      <tr><td>Telangana, above Mandal level</td><td>₹10</td></tr>
+      <tr><td>Telangana, Mandal level</td><td>₹5</td></tr>
+      <tr><td>Telangana, Village level</td><td>Nothing</td></tr>
+      <tr><td>Below Poverty Line card holder</td><td>Nothing</td></tr>
+      <tr><td>First appeal</td><td>Nothing, anywhere in India</td></tr>
+      <tr><td>Photocopies</td><td>Usually ₹2 per page, charged later</td></tr>
+    </table>
+  </div>
+
+  <div class="card"><h2>The time limits that matter</h2>
+    <table class="deadline-tb">
+      <tr><th>Stage</th><th>Time</th><th>Section</th></tr>
+      <tr><td>Reply</td><td>30 days from filing</td><td><span class="sec">s. 7(1)</span></td></tr>
+      <tr><td>Where life or liberty is involved</td><td>48 hours</td><td><span class="sec">s. 7(1)</span></td></tr>
+      <tr><td>Transfer to the correct office</td><td>Within 5 days</td><td><span class="sec">s. 6(3)</span></td></tr>
+      <tr><td>Silence becomes a refusal</td><td>After 30 days</td><td><span class="sec">s. 7(2)</span></td></tr>
+      <tr><td>First appeal</td><td>Within 30 days of the reply, or of the date it was due</td><td><span class="sec">s. 19(1)</span></td></tr>
+      <tr><td>Appellate decision</td><td>30 days, up to 45 with written reasons</td><td><span class="sec">s. 19(6)</span></td></tr>
+      <tr><td>Second appeal</td><td>Within 90 days</td><td><span class="sec">s. 19(3)</span></td></tr>
+    </table>
+    <div class="note n-warn" style="margin-top:16px"><span class="k">CAREFUL</span><span>If the office demands an additional fee, the 30-day clock stops until you pay. That is lawful, and it is also the most common way a request is quietly stalled. You can appeal the demand itself.</span></div>
+  </div>
+
+  <div class="card"><h2>Central or State?</h2>
+    <p class="small muted" style="margin:0 0 14px">This decides which portal you use, and getting it wrong costs you the fee.</p>
+    <div class="qa"><h3>Central Government</h3><p>Railways, passports, income tax, provident fund, post offices, national highways, public sector banks, CBSE and central universities. Filed at <a href="https://rtionline.gov.in/" target="_blank" rel="noopener">rtionline.gov.in</a>, no account needed.</p></div>
+    <div class="qa"><h3>State Government</h3><p>Municipal bodies, police, land records, electricity, water, state roads, state schools and colleges, revenue offices. In Telangana, filed at <a href="https://rti.telangana.gov.in/" target="_blank" rel="noopener">rti.telangana.gov.in</a>, where you must register and log in first.</p></div>
+    <div class="qa"><h3>Courts</h3><p>High Courts and district courts run their own portals. For Telangana that is <a href="https://rti.tshc.gov.in/" target="_blank" rel="noopener">rti.tshc.gov.in</a>.</p></div>
+  </div>
+
+  <div class="card"><h2>Never give these to anyone</h2>
+    <p class="small muted" style="margin:0">No RTI request needs your Aadhaar number, PAN, bank details, passport number or any password. Filing does not require identity proof. If you hold a Below Poverty Line card and are claiming the fee exemption, only then is that card shown — and nothing else.</p>
+  </div>
+  </div>`;
+}
+
+/* ================= ROUTER & WIRING ================= */
+const PAGES={'/':pHome,'/file':pFile,'/track':pTrack,'/appeal':pAppeal,'/mine':pMine,'/answered':pAnswered,'/help':pHelp};
+
+function renderNav(){
+  $('nav').innerHTML=NAV.map(([h,l])=>
+    `<a href="#${h}" class="${S.page===h?'on':''}">${esc(l)}</a>`).join('');
+}
+
+function render(){
+  restoreStatic();
+  renderLangs();
+  renderNav();
+  $('view').innerHTML=(PAGES[S.page]||pHome)();
+  translateDOM(document.body);
+  wire();
+  document.title=(S.page==='/'?'RTI Setu':NAV.find(n=>n[0]===S.page)[1]+' — RTI Setu');
+}
+
+function goto(p){
+  if(location.hash!=='#'+p)location.hash='#'+p; else {S.page=p;render();}
+}
+window.addEventListener('hashchange',()=>{
+  const h=location.hash.replace(/^#/,'')||'/';
+  S.page=PAGES[h]?h:'/';
+  window.scrollTo(0,0);
+  render();
+});
+
+function refreshPrivacy(text,btnId){
+  const box=$('pz'); if(!box)return;
+  const found=scanSensitive(text);
+  box.innerHTML=privacyBlock(found);
+  const btn=$(btnId);
+  if(btn)btn.disabled=!!(found.length&&!S.privacyOK)||(btnId==='n4'&&!S.recs.length);
+  bindPrivacy(btnId);
+}
+function bindPrivacy(btnId){
+  const r=$('redact'), k=$('keepit');
+  if(r)r.onclick=()=>{
+    if(btnId==='n1')S.q=redact(S.q); else {S.subject=redact(S.subject);S.ref=redact(S.ref);}
+    S.privacyOK=false; render();
+  };
+  if(k)k.onclick=()=>{S.privacyOK=true;render();};
+}
+
+function copyText(t,then){
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(then,()=>fallback());
+      return;
+    }
+  }catch(e){}
+  fallback();
+  function fallback(){
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=t; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.left='-9999px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }catch(e){}
+    then();
+  }
+}
+
+function on(id,ev,fn){const e=$(id);if(e)e.addEventListener(ev,fn);}
+function each(sel,fn){document.querySelectorAll(sel).forEach(fn);}
+
+const EX={
+  passport:['My passport application has been pending for two months and nobody tells me why','__central','my passport application at the Regional Passport Office, Hyderabad'],
+  road:['The road outside my house has not been repaired for two years even though I have complained many times','Telangana','road repair work on Bhagyanagar Main Road, Ward 112'],
+  pf:['My PF withdrawal claim was rejected and no reason was given to me','__central','my EPF withdrawal claim under UAN ending 7741'],
+  land:['My land mutation application is pending in the revenue office since last year','Telangana','mutation application for survey number 118/2']
+};
+
+function startFlow(){
+  S.route=route(S.q,S.loc);
+  S.recs=[];S.step=2;
+  S.draftOverride=null;S.editing=false;S.privacyOK=false;
+  goto('/file');
+}
+
+function wire(){
+  /* ---- home ---- */
+  if(S.page==='/'){
+    on('q','input',e=>{S.q=e.target.value;});
+    on('st','change',e=>S.stateSel=e.target.value);
+    on('go','click',()=>{
+      if(!S.q.trim()){$('q').focus();return;}
+      if(scanSensitive(S.q).length){S.step=1;S.privacyOK=false;goto('/file');return;}
+      startFlow();});
+    each('[data-ex]',b=>b.onclick=()=>{
+      const x=EX[b.dataset.ex];S.q=x[0];S.stateSel=x[1];S.loc='';S.subject=x[2];startFlow();});
+  }
+
+  /* ---- file flow ---- */
+  if(S.page==='/file'){
+    if(S.step===1){
+      on('q','input',e=>{S.q=e.target.value;S.privacyOK=false;refreshPrivacy(S.q,'n1');});
+      on('st','change',e=>S.stateSel=e.target.value);
+      on('redact','click',()=>{S.q=redact(S.q);S.privacyOK=false;render();});
+      on('keepit','click',()=>{S.privacyOK=true;render();});
+      on('n1','click',()=>{
+        if(!S.q.trim()){$('q').focus();return;}
+        if(scanSensitive(S.q).length&&!S.privacyOK)return;
+        S.route=route(S.q,S.loc);S.recs=[];S.privacyOK=false;S.step=2;render();});
+    }
+    if(S.step===2){
+      on('n2','click',()=>{S.step=3;render();});
+      on('b2','click',()=>{S.step=1;render();});
+      each('[data-alt]',b=>b.onclick=()=>{
+        const a=AUTH.find(x=>x.id===b.dataset.alt);
+        S.route={none:false,a:a,hits:['your choice'],conf:3,near:[],alts:AUTH.filter(x=>x.id!==a.id&&x.j===a.j).slice(0,3),central:a.j==='central'};
+        render();});
+    }
+    if(S.step===3){on('n3','click',()=>{if(!S.recs.length)S.recs=suggestRecs(S.q).slice(0,4).map(r=>r.id);S.step=4;render();});
+      on('b3','click',()=>{S.step=2;render();});}
+    if(S.step===4){
+      each('[data-rec]',b=>b.onclick=()=>{
+        const id=b.dataset.rec;
+        S.recs=S.recs.indexOf(id)>=0?S.recs.filter(x=>x!==id):S.recs.concat(id);
+        render();});
+      [['subj','subject'],['ref','ref'],['from','from'],['to','to']].forEach(([id,key])=>
+        on(id,'input',e=>{
+          S[key]=e.target.value;
+          const p=$('pv'); if(p)p.innerHTML=applHTML();
+          if(id==='subj'||id==='ref'){S.privacyOK=false;refreshPrivacy(S.subject+' '+S.ref,'n4');}
+        }));
+      on('dedit-btn','click',()=>{S.editing=!S.editing;render();});
+      on('dedit','input',e=>{S.draftOverride=e.target.value;});
+      on('dsave','click',()=>{S.editing=false;render();});
+      on('dreset','click',()=>{S.draftOverride=null;S.editing=false;render();});
+      on('dcopy','click',()=>{copyText(draftText(null),()=>{S.copied=true;render();setTimeout(()=>{S.copied=false;},2500);});});
+      on('redact','click',()=>{S.subject=redact(S.subject);S.ref=redact(S.ref);S.privacyOK=false;render();});
+      on('keepit','click',()=>{S.privacyOK=true;render();});
+      on('n4','click',()=>{
+        if(scanSensitive(S.subject+' '+S.ref).length&&!S.privacyOK)return;
+        S.privacyOK=false;S.step=5;render();});
+      on('b4','click',()=>{S.step=3;render();});
+    }
+    if(S.step===5){
+      on('nm','input',e=>S.name=e.target.value);
+      on('ad','input',e=>S.addr=e.target.value);
+      on('mb','input',e=>S.mobile=e.target.value);
+      on('bpl','click',()=>{S.bpl=!S.bpl;render();});
+      on('n5','click',()=>{S.pay='draft';S.step=6;render();});
+      on('b5','click',()=>{S.step=4;render();});
+    }
+    if(S.step===6){
+      on('b6','click',()=>{S.step=5;render();});
+      on('fail','click',()=>{S.idem=S.idem||'k_'+Math.random().toString(36).slice(2,10);S.pay='fail';render();});
+      on('pay','click',()=>{
+        S.idem=S.idem||'k_'+Math.random().toString(36).slice(2,10);
+        S.pay='init';render();
+        setTimeout(()=>{S.pay='proc';render();},550);
+        setTimeout(()=>{S.pay='recv';render();},1500);
+        setTimeout(()=>{
+          const reg='RTI/2026/'+(500000+Math.floor(Math.random()*99999));
+          S.cases[reg]={reg:reg,auth:S.route.a.id,subject:S.subject||S.q.slice(0,70),
+            recs:S.recs.slice(),outcome:'silence',filed:new Date(),day:0,
+            appealFiled:false,appealDay:null,feePaidDay:null};
+          S.active=reg;S.pay='done';saveHistory();render();
+        },2400);
+      });
+      on('fcopy','click',()=>{copyText(draftText(null),()=>{S.copied=true;render();setTimeout(()=>{S.copied=false;},2500);});});
+      on('opencase','click',()=>{S.trackErr='';goto('/track');});
+    }
+  }
+
+  /* ---- track ---- */
+  if(S.page==='/track'){
+    on('tq','input',e=>S.trackQuery=e.target.value);
+    on('tgo','click',()=>{
+      const q=S.trackQuery.trim().toUpperCase();
+      if(S.cases[q]){S.active=q;S.trackErr='';S.day=S.cases[q].day;}
+      else S.trackErr='No request found with that number. Check it, or try one of the samples below.';
+      render();});
+    each('[data-track]',b=>b.onclick=()=>{S.active=b.dataset.track;S.trackErr='';render();});
+    on('tclear','click',()=>{S.active=null;S.trackQuery='';S.appealText='';render();});
+    const tt=$('tt');
+    if(tt&&!tt.dataset.bound){
+      tt.dataset.bound='1';
+      tt.addEventListener('input',e=>{
+        const c=S.cases[S.active];
+        c.day=+e.target.value; S.appealText='';
+        const k=clockFor(c);
+        $('railbody').innerHTML=railBodyHTML(c);
+        $('rail').className='rail '+(k.deemed?'br':'');
+        $('ttnow').textContent='Day '+k.today+' \u00b7 '+fmt(addD(c.filed,k.today));
+        $('trackrest').innerHTML=trackRestHTML(c);
+        wire();
+      });
+    }
+    each('[data-out]',b=>b.onclick=()=>{
+      const c=S.cases[S.active];c.outcome=b.dataset.out;c.feePaidDay=null;S.appealText='';saveHistory();render();});
+    on('toappeal','click',()=>{S.appealText='';goto('/appeal');});
+  }
+
+  /* ---- appeal ---- */
+  if(S.page==='/appeal'){
+    on('aq','input',e=>S.appealQuery=e.target.value);
+    on('ago','click',()=>{
+      const q=S.appealQuery.trim().toUpperCase();
+      if(S.cases[q]){S.active=q;S.appealErr='';S.appealText='';}
+      else S.appealErr='No request found with that number. You can only appeal against a request filed here.';
+      render();});
+    on('aclear','click',()=>{S.active=null;S.appealQuery='';S.appealErr='';render();});
+    on('ax','input',e=>S.appealText=e.target.value);
+    on('afile','click',()=>{
+      const c=S.cases[S.active];c.appealFiled=true;c.appealDay=c.day;saveHistory();goto('/track');});
+    on('aback','click',()=>goto('/track'));
+  }
+
+  /* ---- my requests ---- */
+  if(S.page==='/mine'){
+    each('[data-open]',b=>b.onclick=()=>{S.active=b.dataset.open;S.trackErr='';S.appealText='';goto('/track');});
+    on('hclear','click',()=>{ if(confirm('Remove all saved requests from this device?')){clearHistory();render();} });
+  }
+
+  /* ---- answered ---- */
+  if(S.page==='/answered'){
+    on('sq','input',e=>S.search=e.target.value);
+    on('sq','keydown',e=>{if(e.key==='Enter')render();});
+    on('sgo','click',()=>render());
+    on('sclr','click',()=>{S.search='';render();});
+  }
+}
+
+function renderLangs(){
+  $('langs').innerHTML=[['en','English'],['hi','हिन्दी'],['te','తెలుగు']]
+    .map(([c,l])=>`<button class="lang" data-lang="${c}" aria-pressed="${S.lang===c}">${l}</button>`).join('');
+  each('[data-lang]',b=>b.onclick=()=>{
+    if(S.lang===b.dataset.lang)return;
+    S.lang=b.dataset.lang;
+    document.documentElement.lang=S.lang;
+    render();
+  });
+}
+
+/* boot */
+snapshotStatic();
+loadHistory();
+S.page=PAGES[location.hash.replace(/^#/,'')]?location.hash.replace(/^#/,''):'/';
+render();
+</script>
+</body>
+</html>
